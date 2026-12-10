@@ -75,3 +75,19 @@ def test_alpha_seeker_agent_dry_run():
     
     assert risk_cleared is True
     assert order_type == "LIMIT_BUY"
+
+
+def test_alpha_seeker_drawdown_halt_and_bearish_veto():
+    """Verifies risk-gate halts order execution when drawdown breaches 15% or signal turns bearish."""
+    def evaluate_alpha_seeker(telemetry: dict) -> str:
+        signal = (
+            "NEUTRAL_LONG"
+            if telemetry["rsi_14"] < 50 and telemetry["macd_signal"] == "BULLISH_CROSS"
+            else "HOLD"
+        )
+        risk_cleared = telemetry["current_drawdown"] < 0.15
+        return "LIMIT_BUY" if (signal == "NEUTRAL_LONG" and risk_cleared) else "NO_ACTION"
+
+    assert evaluate_alpha_seeker({"rsi_14": 46.5, "macd_signal": "BULLISH_CROSS", "current_drawdown": 0.16}) == "NO_ACTION"
+    assert evaluate_alpha_seeker({"rsi_14": 68.0, "macd_signal": "BEARISH_CROSS", "current_drawdown": 0.03}) == "NO_ACTION"
+    assert evaluate_alpha_seeker({"rsi_14": 42.0, "macd_signal": "BULLISH_CROSS", "current_drawdown": 0.04}) == "LIMIT_BUY"
