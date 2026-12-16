@@ -5,8 +5,6 @@ from __future__ import annotations
 import math
 from typing import Dict, List
 
-import numpy as np
-import pandas as pd
 
 from alpha_seeker.contracts import (
     BacktestReport,
@@ -85,7 +83,7 @@ def tool_compute_factor_snapshots(
     for sym in symbols:
         c = close_w[sym]
         h = high_w[sym]
-        l = low_w[sym]
+        lo = low_w[sym]
         rets = c.pct_change().dropna()
         mom_21 = float((c.iloc[-1] / c.iloc[-22] - 1.0) * 100.0) if len(c) > 22 else 0.0
         mom_63 = float((c.iloc[-1] / c.iloc[-64] - 1.0) * 100.0) if len(c) > 64 else 0.0
@@ -99,7 +97,7 @@ def tool_compute_factor_snapshots(
         macd_hist_pct = float(((macd.iloc[-1] - sig.iloc[-1]) / max(float(c.iloc[-1]), 1e-6)) * 100.0)
 
         ewma_vol = float(rets.ewm(span=21, adjust=False).std().iloc[-1] * math.sqrt(252.0) * 100.0)
-        gk_vol = float(compute_garman_klass_vol(h, l, c, window=21).iloc[-1] * 100.0)
+        gk_vol = float(compute_garman_klass_vol(h, lo, c, window=21).iloc[-1] * 100.0)
         sma200 = float(c.iloc[-200:].mean()) if len(c) >= 200 else float(c.mean())
 
         snapshots.append(
