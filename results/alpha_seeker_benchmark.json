@@ -1,0 +1,3580 @@
+{
+  "generated_utc": "2026-12-16T08:51:23.160279+00:00",
+  "wall_seconds": 8.628,
+  "dataset_summary": {
+    "generated_utc": "2026-12-16T07:45:51.869078+00:00",
+    "symbols": [
+      "SPY",
+      "QQQ",
+      "TLT",
+      "GLD",
+      "IWM",
+      "XLF",
+      "XLE",
+      "XLK",
+      "AAPL",
+      "MSFT",
+      "NVDA"
+    ],
+    "trading_days": 2220,
+    "total_asset_days": 24420,
+    "date_min": "2018-01-02",
+    "date_max": "2026-10-30",
+    "files": {
+      "alpha_universe_2018_2026.parquet": {
+        "sha256": "e8adb98be5c006673fa7cd627f0ccea2eb8c13ac99857d6b732887b5b8824a9b",
+        "bytes": 735049
+      },
+      "rf_irx_2018_2026.parquet": {
+        "sha256": "1cfedadc3fb159e19f0bc3eaa433909965ffa002675dad8bd7aca6d03611c851",
+        "bytes": 24473
+      }
+    }
+  },
+  "causal_invariance": {
+    "cutoff_date": "2022-06-15",
+    "regime_tool_invariant": true,
+    "factor_tool_invariant": true
+  },
+  "mandates": [
+    {
+      "mandate": {
+        "mandate_id": "spy_trend_defense",
+        "mandate_text": "Core S&P 500 adaptive trend-defense mandate targeting <= 10% validation drawdown.",
+        "universe": [
+          "SPY"
+        ],
+        "defense_symbol": "TLT",
+        "as_of_research": "2023-12-29",
+        "max_val_drawdown_pct": 10.0,
+        "target_vol": 0.09,
+        "min_val_to_is_sharpe_ratio": 0.5,
+        "min_deflated_sharpe": 0.7,
+        "min_plateau_retention": 0.6,
+        "min_cost_stress_sharpe": 0.35,
+        "fee_bps": 10.0,
+        "impact_coeff": 0.1,
+        "max_trials": 5,
+        "splits": {
+          "in_sample_end": "2021-12-31",
+          "purge_days": 10,
+          "val_end": "2023-12-31"
+        }
+      },
+      "regime_telemetry": {
+        "as_of": "2023-12-29",
+        "anchor_symbol": "SPY",
+        "regime_state": "CALM",
+        "rf_annual_pct": 5.18,
+        "realized_vol_21d_pct": 9.258,
+        "realized_vol_63d_pct": 12.089,
+        "vol_ratio_21_63": 0.766,
+        "trailing_drawdown_pct": 0.289,
+        "equity_bond_corr_63d": 0.3493
+      },
+      "factor_snapshots": [
+        {
+          "symbol": "SPY",
+          "as_of": "2023-12-29",
+          "last_adj_close": 460.248,
+          "mom_21d_pct": 4.98,
+          "mom_63d_pct": 11.64,
+          "mom_126d_pct": 8.04,
+          "rsi_14": 70.54,
+          "macd_hist_pct": -0.0074,
+          "ewma_vol_ann_pct": 9.5,
+          "garman_klass_vol_pct": 7.15,
+          "trend_above_sma200": true
+        }
+      ],
+      "cost_estimate": {
+        "as_of": "2023-12-29",
+        "per_symbol_avg_dollar_vol_m": {
+          "SPY": 34994.02
+        },
+        "estimated_one_way_fee_bps": 10.0,
+        "estimated_slippage_stress_bps": 15.0,
+        "recommended_rebalance_buffer": 0.03
+      },
+      "trial_history": [
+        {
+          "hypothesis": {
+            "hypothesis_id": "spy_trend_defense_trial_1",
+            "trial_idx": 1,
+            "family": "trend_defensive_allocation",
+            "universe": [
+              "SPY"
+            ],
+            "defense_symbol": "TLT",
+            "fast_window": 15,
+            "slow_window": 70,
+            "vol_lookback": 21,
+            "vol_target": 0.112,
+            "max_gross_weight": 1.0,
+            "drawdown_brake_pct": 9.5,
+            "cooldown_days": 5,
+            "rebalance_buffer": 0.05,
+            "rsi_window": 14,
+            "rsi_entry_max": 72.0,
+            "defense_allocation_cap": 0.3,
+            "top_k_assets": 1,
+            "rationale": "Single/narrow equity sleeve starting with trend-defensive vol targeting prior to verify drawdown bounds."
+          },
+          "in_sample": {
+            "split_name": "in_sample",
+            "start_date": "2018-01-02",
+            "end_date": "2021-12-31",
+            "trading_days": 1008,
+            "total_return_pct": 31.322,
+            "cagr_pct": 7.049,
+            "excess_sharpe": 0.6509,
+            "sortino": 0.8486,
+            "calmar": 0.7948,
+            "max_drawdown_pct": 8.87,
+            "ann_vol_pct": 9.499,
+            "avg_risky_exposure_pct": 60.67,
+            "avg_defense_exposure_pct": 6.94,
+            "annual_turnover": 9.049,
+            "total_cost_bps": 364.26
+          },
+          "validation": {
+            "split_name": "purged_validation",
+            "start_date": "2022-01-14",
+            "end_date": "2023-12-29",
+            "trading_days": 492,
+            "total_return_pct": 2.039,
+            "cagr_pct": 1.039,
+            "excess_sharpe": -0.3463,
+            "sortino": -0.4696,
+            "calmar": 0.1327,
+            "max_drawdown_pct": 7.828,
+            "ann_vol_pct": 6.711,
+            "avg_risky_exposure_pct": 38.35,
+            "avg_defense_exposure_pct": 2.67,
+            "annual_turnover": 8.081,
+            "total_cost_bps": 158.62
+          },
+          "val_cost_stress_30bps": {
+            "split_name": "purged_val_30bps_stress",
+            "start_date": "2022-01-14",
+            "end_date": "2023-12-29",
+            "trading_days": 492,
+            "total_return_pct": -0.064,
+            "cagr_pct": -0.033,
+            "excess_sharpe": -0.526,
+            "sortino": -0.7076,
+            "calmar": -0.0041,
+            "max_drawdown_pct": 7.961,
+            "ann_vol_pct": 6.476,
+            "avg_risky_exposure_pct": 36.54,
+            "avg_defense_exposure_pct": 2.81,
+            "annual_turnover": 8.012,
+            "total_cost_bps": 470.91
+          },
+          "is_to_val_sharpe_ratio": -0.532,
+          "deflated_sharpe_ratio": 0.3139,
+          "probabilistic_sharpe_ratio": 0.3139,
+          "plateau_min_sharpe": -0.5373,
+          "plateau_retention": 0.0,
+          "n_trials_cumulative": 1,
+          "gates": [
+            {
+              "gate_name": "VAL_MAX_DRAWDOWN",
+              "passed": true,
+              "observed": 7.828,
+              "threshold": "<= 10.00%",
+              "detail": "Purged validation (2022-2023 bear/recovery) max drawdown budget."
+            },
+            {
+              "gate_name": "IS_TO_VAL_SHARPE_RETENTION",
+              "passed": false,
+              "observed": -0.532,
+              "threshold": ">= 0.50",
+              "detail": "Prevents in-sample curve-fitting collapse across regime shift."
+            },
+            {
+              "gate_name": "DEFLATED_SHARPE_RATIO",
+              "passed": false,
+              "observed": 0.3139,
+              "threshold": ">= 0.70 (N=1 trials)",
+              "detail": "Bailey-Lopez de Prado DSR correcting for loop search multiplicity."
+            },
+            {
+              "gate_name": "PARAMETER_PLATEAU_STABILITY",
+              "passed": false,
+              "observed": 0.0,
+              "threshold": ">= 0.60 & nbr_min > 0",
+              "detail": "Ensures parameter robustness over neighbor grid rather than isolated spike."
+            },
+            {
+              "gate_name": "COST_STRESS_30BPS_SURVIVAL",
+              "passed": false,
+              "observed": -0.526,
+              "threshold": ">= 0.35 Excess Sharpe @ 30 bps",
+              "detail": "Survivability under triple slippage stress + squared-root impact."
+            }
+          ],
+          "all_gates_passed": false
+        },
+        {
+          "hypothesis": {
+            "hypothesis_id": "spy_trend_defense_trial_2",
+            "trial_idx": 2,
+            "family": "trend_defensive_allocation",
+            "universe": [
+              "SPY"
+            ],
+            "defense_symbol": "CASH_IRX",
+            "fast_window": 20,
+            "slow_window": 100,
+            "vol_lookback": 21,
+            "vol_target": 0.112,
+            "max_gross_weight": 1.0,
+            "drawdown_brake_pct": 9.5,
+            "cooldown_days": 7,
+            "rebalance_buffer": 0.065,
+            "rsi_window": 14,
+            "rsi_entry_max": 72.0,
+            "defense_allocation_cap": 0.0,
+            "top_k_assets": 1,
+            "rationale": "Refinement #2 addressing ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'PARAMETER_PLATEAU_STABILITY', 'COST_STRESS_30BPS_SURVIVAL']: windows->(20,100), buffer->0.065, defense->CASH_IRX (stock-bond corr > 0.15)"
+          },
+          "in_sample": {
+            "split_name": "in_sample",
+            "start_date": "2018-01-02",
+            "end_date": "2021-12-31",
+            "trading_days": 1008,
+            "total_return_pct": 26.678,
+            "cagr_pct": 6.09,
+            "excess_sharpe": 0.5889,
+            "sortino": 0.7645,
+            "calmar": 0.6664,
+            "max_drawdown_pct": 9.138,
+            "ann_vol_pct": 8.871,
+            "avg_risky_exposure_pct": 58.87,
+            "avg_defense_exposure_pct": 0.0,
+            "annual_turnover": 5.062,
+            "total_cost_bps": 203.53
+          },
+          "validation": {
+            "split_name": "purged_validation",
+            "start_date": "2022-01-14",
+            "end_date": "2023-12-29",
+            "trading_days": 492,
+            "total_return_pct": 5.321,
+            "cagr_pct": 2.691,
+            "excess_sharpe": -0.0981,
+            "sortino": -0.1372,
+            "calmar": 0.3337,
+            "max_drawdown_pct": 8.062,
+            "ann_vol_pct": 6.966,
+            "avg_risky_exposure_pct": 37.78,
+            "avg_defense_exposure_pct": 0.0,
+            "annual_turnover": 3.88,
+            "total_cost_bps": 76.17
+          },
+          "val_cost_stress_30bps": {
+            "split_name": "purged_val_30bps_stress",
+            "start_date": "2022-01-14",
+            "end_date": "2023-12-29",
+            "trading_days": 492,
+            "total_return_pct": 4.221,
+            "cagr_pct": 2.14,
+            "excess_sharpe": -0.1749,
+            "sortino": -0.244,
+            "calmar": 0.2552,
+            "max_drawdown_pct": 8.386,
+            "ann_vol_pct": 6.982,
+            "avg_risky_exposure_pct": 37.73,
+            "avg_defense_exposure_pct": 0.0,
+            "annual_turnover": 3.93,
+            "total_cost_bps": 231.01
+          },
+          "is_to_val_sharpe_ratio": -0.1666,
+          "deflated_sharpe_ratio": 0.3751,
+          "probabilistic_sharpe_ratio": 0.4455,
+          "plateau_min_sharpe": -0.3602,
+          "plateau_retention": 0.0,
+          "n_trials_cumulative": 2,
+          "gates": [
+            {
+              "gate_name": "VAL_MAX_DRAWDOWN",
+              "passed": true,
+              "observed": 8.062,
+              "threshold": "<= 10.00%",
+              "detail": "Purged validation (2022-2023 bear/recovery) max drawdown budget."
+            },
+            {
+              "gate_name": "IS_TO_VAL_SHARPE_RETENTION",
+              "passed": false,
+              "observed": -0.1666,
+              "threshold": ">= 0.50",
+              "detail": "Prevents in-sample curve-fitting collapse across regime shift."
+            },
+            {
+              "gate_name": "DEFLATED_SHARPE_RATIO",
+              "passed": false,
+              "observed": 0.3751,
+              "threshold": ">= 0.70 (N=2 trials)",
+              "detail": "Bailey-Lopez de Prado DSR correcting for loop search multiplicity."
+            },
+            {
+              "gate_name": "PARAMETER_PLATEAU_STABILITY",
+              "passed": false,
+              "observed": 0.0,
+              "threshold": ">= 0.60 & nbr_min > 0",
+              "detail": "Ensures parameter robustness over neighbor grid rather than isolated spike."
+            },
+            {
+              "gate_name": "COST_STRESS_30BPS_SURVIVAL",
+              "passed": false,
+              "observed": -0.1749,
+              "threshold": ">= 0.35 Excess Sharpe @ 30 bps",
+              "detail": "Survivability under triple slippage stress + squared-root impact."
+            }
+          ],
+          "all_gates_passed": false
+        },
+        {
+          "hypothesis": {
+            "hypothesis_id": "spy_trend_defense_trial_3",
+            "trial_idx": 3,
+            "family": "dual_momentum_rotation",
+            "universe": [
+              "SPY"
+            ],
+            "defense_symbol": "CASH_IRX",
+            "fast_window": 25,
+            "slow_window": 130,
+            "vol_lookback": 21,
+            "vol_target": 0.112,
+            "max_gross_weight": 1.0,
+            "drawdown_brake_pct": 9.5,
+            "cooldown_days": 9,
+            "rebalance_buffer": 0.08,
+            "rsi_window": 14,
+            "rsi_entry_max": 72.0,
+            "defense_allocation_cap": 0.0,
+            "top_k_assets": 1,
+            "rationale": "Refinement #3 addressing ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'PARAMETER_PLATEAU_STABILITY', 'COST_STRESS_30BPS_SURVIVAL']: family->dual_momentum_rotation, windows->(25,130), buffer->0.08"
+          },
+          "in_sample": {
+            "split_name": "in_sample",
+            "start_date": "2018-01-02",
+            "end_date": "2021-12-31",
+            "trading_days": 1008,
+            "total_return_pct": 20.806,
+            "cagr_pct": 4.839,
+            "excess_sharpe": 0.4986,
+            "sortino": 0.6446,
+            "calmar": 0.5169,
+            "max_drawdown_pct": 9.361,
+            "ann_vol_pct": 7.94,
+            "avg_risky_exposure_pct": 47.6,
+            "avg_defense_exposure_pct": 0.0,
+            "annual_turnover": 4.334,
+            "total_cost_bps": 174.15
+          },
+          "validation": {
+            "split_name": "purged_validation",
+            "start_date": "2022-01-14",
+            "end_date": "2023-12-29",
+            "trading_days": 492,
+            "total_return_pct": 8.322,
+            "cagr_pct": 4.179,
+            "excess_sharpe": 0.1118,
+            "sortino": 0.1588,
+            "calmar": 0.5301,
+            "max_drawdown_pct": 7.884,
+            "ann_vol_pct": 6.494,
+            "avg_risky_exposure_pct": 32.38,
+            "avg_defense_exposure_pct": 0.0,
+            "annual_turnover": 4.297,
+            "total_cost_bps": 84.41
+          },
+          "val_cost_stress_30bps": {
+            "split_name": "purged_val_30bps_stress",
+            "start_date": "2022-01-14",
+            "end_date": "2023-12-29",
+            "trading_days": 492,
+            "total_return_pct": 6.111,
+            "cagr_pct": 3.085,
+            "excess_sharpe": -0.0515,
+            "sortino": -0.0723,
+            "calmar": 0.3776,
+            "max_drawdown_pct": 8.169,
+            "ann_vol_pct": 6.473,
+            "avg_risky_exposure_pct": 31.88,
+            "avg_defense_exposure_pct": 0.0,
+            "annual_turnover": 4.21,
+            "total_cost_bps": 247.55
+          },
+          "is_to_val_sharpe_ratio": 0.2242,
+          "deflated_sharpe_ratio": 0.4437,
+          "probabilistic_sharpe_ratio": 0.562,
+          "plateau_min_sharpe": -0.3937,
+          "plateau_retention": -0.8188,
+          "n_trials_cumulative": 3,
+          "gates": [
+            {
+              "gate_name": "VAL_MAX_DRAWDOWN",
+              "passed": true,
+              "observed": 7.884,
+              "threshold": "<= 10.00%",
+              "detail": "Purged validation (2022-2023 bear/recovery) max drawdown budget."
+            },
+            {
+              "gate_name": "IS_TO_VAL_SHARPE_RETENTION",
+              "passed": false,
+              "observed": 0.2242,
+              "threshold": ">= 0.50",
+              "detail": "Prevents in-sample curve-fitting collapse across regime shift."
+            },
+            {
+              "gate_name": "DEFLATED_SHARPE_RATIO",
+              "passed": false,
+              "observed": 0.4437,
+              "threshold": ">= 0.70 (N=3 trials)",
+              "detail": "Bailey-Lopez de Prado DSR correcting for loop search multiplicity."
+            },
+            {
+              "gate_name": "PARAMETER_PLATEAU_STABILITY",
+              "passed": false,
+              "observed": -0.8188,
+              "threshold": ">= 0.60 & nbr_min > 0",
+              "detail": "Ensures parameter robustness over neighbor grid rather than isolated spike."
+            },
+            {
+              "gate_name": "COST_STRESS_30BPS_SURVIVAL",
+              "passed": false,
+              "observed": -0.0515,
+              "threshold": ">= 0.35 Excess Sharpe @ 30 bps",
+              "detail": "Survivability under triple slippage stress + squared-root impact."
+            }
+          ],
+          "all_gates_passed": false
+        },
+        {
+          "hypothesis": {
+            "hypothesis_id": "spy_trend_defense_trial_4",
+            "trial_idx": 4,
+            "family": "vol_breakout_collar",
+            "universe": [
+              "SPY"
+            ],
+            "defense_symbol": "CASH_IRX",
+            "fast_window": 30,
+            "slow_window": 160,
+            "vol_lookback": 21,
+            "vol_target": 0.112,
+            "max_gross_weight": 1.0,
+            "drawdown_brake_pct": 9.5,
+            "cooldown_days": 11,
+            "rebalance_buffer": 0.08,
+            "rsi_window": 14,
+            "rsi_entry_max": 72.0,
+            "defense_allocation_cap": 0.0,
+            "top_k_assets": 1,
+            "rationale": "Refinement #4 addressing ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'PARAMETER_PLATEAU_STABILITY', 'COST_STRESS_30BPS_SURVIVAL']: family->vol_breakout_collar, windows->(30,160), buffer->0.08"
+          },
+          "in_sample": {
+            "split_name": "in_sample",
+            "start_date": "2018-01-02",
+            "end_date": "2021-12-31",
+            "trading_days": 1008,
+            "total_return_pct": 20.407,
+            "cagr_pct": 4.752,
+            "excess_sharpe": 0.4852,
+            "sortino": 0.6173,
+            "calmar": 0.5512,
+            "max_drawdown_pct": 8.622,
+            "ann_vol_pct": 8.003,
+            "avg_risky_exposure_pct": 50.69,
+            "avg_defense_exposure_pct": 0.0,
+            "annual_turnover": 5.8,
+            "total_cost_bps": 233.44
+          },
+          "validation": {
+            "split_name": "purged_validation",
+            "start_date": "2022-01-14",
+            "end_date": "2023-12-29",
+            "trading_days": 492,
+            "total_return_pct": 8.874,
+            "cagr_pct": 4.451,
+            "excess_sharpe": 0.1635,
+            "sortino": 0.2408,
+            "calmar": 0.5983,
+            "max_drawdown_pct": 7.44,
+            "ann_vol_pct": 5.757,
+            "avg_risky_exposure_pct": 30.25,
+            "avg_defense_exposure_pct": 0.0,
+            "annual_turnover": 4.794,
+            "total_cost_bps": 94.17
+          },
+          "val_cost_stress_30bps": {
+            "split_name": "purged_val_30bps_stress",
+            "start_date": "2022-01-14",
+            "end_date": "2023-12-29",
+            "trading_days": 492,
+            "total_return_pct": 6.585,
+            "cagr_pct": 3.32,
+            "excess_sharpe": -0.0263,
+            "sortino": -0.0382,
+            "calmar": 0.4201,
+            "max_drawdown_pct": 7.904,
+            "ann_vol_pct": 5.725,
+            "avg_risky_exposure_pct": 29.69,
+            "avg_defense_exposure_pct": 0.0,
+            "annual_turnover": 4.816,
+            "total_cost_bps": 283.13
+          },
+          "is_to_val_sharpe_ratio": 0.337,
+          "deflated_sharpe_ratio": 0.4447,
+          "probabilistic_sharpe_ratio": 0.5904,
+          "plateau_min_sharpe": -0.0792,
+          "plateau_retention": 1.0226,
+          "n_trials_cumulative": 4,
+          "gates": [
+            {
+              "gate_name": "VAL_MAX_DRAWDOWN",
+              "passed": true,
+              "observed": 7.44,
+              "threshold": "<= 10.00%",
+              "detail": "Purged validation (2022-2023 bear/recovery) max drawdown budget."
+            },
+            {
+              "gate_name": "IS_TO_VAL_SHARPE_RETENTION",
+              "passed": false,
+              "observed": 0.337,
+              "threshold": ">= 0.50",
+              "detail": "Prevents in-sample curve-fitting collapse across regime shift."
+            },
+            {
+              "gate_name": "DEFLATED_SHARPE_RATIO",
+              "passed": false,
+              "observed": 0.4447,
+              "threshold": ">= 0.70 (N=4 trials)",
+              "detail": "Bailey-Lopez de Prado DSR correcting for loop search multiplicity."
+            },
+            {
+              "gate_name": "PARAMETER_PLATEAU_STABILITY",
+              "passed": false,
+              "observed": 1.0226,
+              "threshold": ">= 0.60 & nbr_min > 0",
+              "detail": "Ensures parameter robustness over neighbor grid rather than isolated spike."
+            },
+            {
+              "gate_name": "COST_STRESS_30BPS_SURVIVAL",
+              "passed": false,
+              "observed": -0.0263,
+              "threshold": ">= 0.35 Excess Sharpe @ 30 bps",
+              "detail": "Survivability under triple slippage stress + squared-root impact."
+            }
+          ],
+          "all_gates_passed": false
+        },
+        {
+          "hypothesis": {
+            "hypothesis_id": "spy_trend_defense_trial_5",
+            "trial_idx": 5,
+            "family": "dual_momentum_rotation",
+            "universe": [
+              "SPY"
+            ],
+            "defense_symbol": "CASH_IRX",
+            "fast_window": 35,
+            "slow_window": 180,
+            "vol_lookback": 21,
+            "vol_target": 0.112,
+            "max_gross_weight": 1.0,
+            "drawdown_brake_pct": 9.5,
+            "cooldown_days": 13,
+            "rebalance_buffer": 0.08,
+            "rsi_window": 14,
+            "rsi_entry_max": 72.0,
+            "defense_allocation_cap": 0.0,
+            "top_k_assets": 1,
+            "rationale": "Refinement #5 addressing ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'PARAMETER_PLATEAU_STABILITY', 'COST_STRESS_30BPS_SURVIVAL']: family->dual_momentum_rotation, windows->(35,180), buffer->0.08"
+          },
+          "in_sample": {
+            "split_name": "in_sample",
+            "start_date": "2018-01-02",
+            "end_date": "2021-12-31",
+            "trading_days": 1008,
+            "total_return_pct": 13.642,
+            "cagr_pct": 3.249,
+            "excess_sharpe": 0.3167,
+            "sortino": 0.4087,
+            "calmar": 0.2779,
+            "max_drawdown_pct": 11.689,
+            "ann_vol_pct": 7.589,
+            "avg_risky_exposure_pct": 40.28,
+            "avg_defense_exposure_pct": 0.0,
+            "annual_turnover": 3.833,
+            "total_cost_bps": 154.22
+          },
+          "validation": {
+            "split_name": "purged_validation",
+            "start_date": "2022-01-14",
+            "end_date": "2023-12-29",
+            "trading_days": 492,
+            "total_return_pct": 0.051,
+            "cagr_pct": 0.026,
+            "excess_sharpe": -0.4962,
+            "sortino": -0.6569,
+            "calmar": 0.0032,
+            "max_drawdown_pct": 8.338,
+            "ann_vol_pct": 6.715,
+            "avg_risky_exposure_pct": 35.52,
+            "avg_defense_exposure_pct": 0.0,
+            "annual_turnover": 5.994,
+            "total_cost_bps": 117.71
+          },
+          "val_cost_stress_30bps": {
+            "split_name": "purged_val_30bps_stress",
+            "start_date": "2022-01-14",
+            "end_date": "2023-12-29",
+            "trading_days": 492,
+            "total_return_pct": -3.077,
+            "cagr_pct": -1.588,
+            "excess_sharpe": -0.7642,
+            "sortino": -0.9887,
+            "calmar": -0.1686,
+            "max_drawdown_pct": 9.421,
+            "ann_vol_pct": 6.509,
+            "avg_risky_exposure_pct": 34.21,
+            "avg_defense_exposure_pct": 0.0,
+            "annual_turnover": 5.878,
+            "total_cost_bps": 345.61
+          },
+          "is_to_val_sharpe_ratio": -1.5668,
+          "deflated_sharpe_ratio": 0.1322,
+          "probabilistic_sharpe_ratio": 0.2429,
+          "plateau_min_sharpe": -0.9211,
+          "plateau_retention": 0.0,
+          "n_trials_cumulative": 5,
+          "gates": [
+            {
+              "gate_name": "VAL_MAX_DRAWDOWN",
+              "passed": true,
+              "observed": 8.338,
+              "threshold": "<= 10.00%",
+              "detail": "Purged validation (2022-2023 bear/recovery) max drawdown budget."
+            },
+            {
+              "gate_name": "IS_TO_VAL_SHARPE_RETENTION",
+              "passed": false,
+              "observed": -1.5668,
+              "threshold": ">= 0.50",
+              "detail": "Prevents in-sample curve-fitting collapse across regime shift."
+            },
+            {
+              "gate_name": "DEFLATED_SHARPE_RATIO",
+              "passed": false,
+              "observed": 0.1322,
+              "threshold": ">= 0.70 (N=5 trials)",
+              "detail": "Bailey-Lopez de Prado DSR correcting for loop search multiplicity."
+            },
+            {
+              "gate_name": "PARAMETER_PLATEAU_STABILITY",
+              "passed": false,
+              "observed": 0.0,
+              "threshold": ">= 0.60 & nbr_min > 0",
+              "detail": "Ensures parameter robustness over neighbor grid rather than isolated spike."
+            },
+            {
+              "gate_name": "COST_STRESS_30BPS_SURVIVAL",
+              "passed": false,
+              "observed": -0.7642,
+              "threshold": ">= 0.35 Excess Sharpe @ 30 bps",
+              "detail": "Survivability under triple slippage stress + squared-root impact."
+            }
+          ],
+          "all_gates_passed": false
+        }
+      ],
+      "risk_decisions": [
+        {
+          "trial_idx": 1,
+          "status": "REJECTED",
+          "failing_gates": [
+            "IS_TO_VAL_SHARPE_RETENTION",
+            "DEFLATED_SHARPE_RATIO",
+            "PARAMETER_PLATEAU_STABILITY",
+            "COST_STRESS_30BPS_SURVIVAL"
+          ],
+          "refinement_directives": [
+            "LENGTHEN_TREND_WINDOWS_OR_SWITCH_FAMILY",
+            "INCREASE_REBALANCE_BUFFER_REDUCE_CHURN",
+            "SHIFT_TO_PARSIMONIOUS_LOW_TURNOVER_DEFENSE",
+            "SWITCH_DEFENSE_DURATION_TO_TBILLS"
+          ],
+          "decision_rationale": "REJECTED trial #1 (trend_defensive_allocation): failed ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'PARAMETER_PLATEAU_STABILITY', 'COST_STRESS_30BPS_SURVIVAL']. Val Sharpe=-0.346, Val MaxDD=7.83%, DSR=0.314."
+        },
+        {
+          "trial_idx": 2,
+          "status": "REJECTED",
+          "failing_gates": [
+            "IS_TO_VAL_SHARPE_RETENTION",
+            "DEFLATED_SHARPE_RATIO",
+            "PARAMETER_PLATEAU_STABILITY",
+            "COST_STRESS_30BPS_SURVIVAL"
+          ],
+          "refinement_directives": [
+            "LENGTHEN_TREND_WINDOWS_OR_SWITCH_FAMILY",
+            "INCREASE_REBALANCE_BUFFER_REDUCE_CHURN",
+            "SHIFT_TO_PARSIMONIOUS_LOW_TURNOVER_DEFENSE"
+          ],
+          "decision_rationale": "REJECTED trial #2 (trend_defensive_allocation): failed ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'PARAMETER_PLATEAU_STABILITY', 'COST_STRESS_30BPS_SURVIVAL']. Val Sharpe=-0.098, Val MaxDD=8.06%, DSR=0.375."
+        },
+        {
+          "trial_idx": 3,
+          "status": "REJECTED",
+          "failing_gates": [
+            "IS_TO_VAL_SHARPE_RETENTION",
+            "DEFLATED_SHARPE_RATIO",
+            "PARAMETER_PLATEAU_STABILITY",
+            "COST_STRESS_30BPS_SURVIVAL"
+          ],
+          "refinement_directives": [
+            "LENGTHEN_TREND_WINDOWS_OR_SWITCH_FAMILY",
+            "INCREASE_REBALANCE_BUFFER_REDUCE_CHURN",
+            "SHIFT_TO_PARSIMONIOUS_LOW_TURNOVER_DEFENSE"
+          ],
+          "decision_rationale": "REJECTED trial #3 (dual_momentum_rotation): failed ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'PARAMETER_PLATEAU_STABILITY', 'COST_STRESS_30BPS_SURVIVAL']. Val Sharpe=0.112, Val MaxDD=7.88%, DSR=0.444."
+        },
+        {
+          "trial_idx": 4,
+          "status": "REJECTED",
+          "failing_gates": [
+            "IS_TO_VAL_SHARPE_RETENTION",
+            "DEFLATED_SHARPE_RATIO",
+            "PARAMETER_PLATEAU_STABILITY",
+            "COST_STRESS_30BPS_SURVIVAL"
+          ],
+          "refinement_directives": [
+            "LENGTHEN_TREND_WINDOWS_OR_SWITCH_FAMILY",
+            "INCREASE_REBALANCE_BUFFER_REDUCE_CHURN",
+            "SHIFT_TO_PARSIMONIOUS_LOW_TURNOVER_DEFENSE"
+          ],
+          "decision_rationale": "REJECTED trial #4 (vol_breakout_collar): failed ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'PARAMETER_PLATEAU_STABILITY', 'COST_STRESS_30BPS_SURVIVAL']. Val Sharpe=0.164, Val MaxDD=7.44%, DSR=0.445."
+        },
+        {
+          "trial_idx": 5,
+          "status": "REJECTED",
+          "failing_gates": [
+            "IS_TO_VAL_SHARPE_RETENTION",
+            "DEFLATED_SHARPE_RATIO",
+            "PARAMETER_PLATEAU_STABILITY",
+            "COST_STRESS_30BPS_SURVIVAL"
+          ],
+          "refinement_directives": [
+            "LENGTHEN_TREND_WINDOWS_OR_SWITCH_FAMILY",
+            "INCREASE_REBALANCE_BUFFER_REDUCE_CHURN",
+            "SHIFT_TO_PARSIMONIOUS_LOW_TURNOVER_DEFENSE"
+          ],
+          "decision_rationale": "REJECTED trial #5 (dual_momentum_rotation): failed ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'PARAMETER_PLATEAU_STABILITY', 'COST_STRESS_30BPS_SURVIVAL']. Val Sharpe=-0.496, Val MaxDD=8.34%, DSR=0.132."
+        }
+      ],
+      "final_status": "FALLBACK_SAFE_DEFENSIVE",
+      "approved_hypothesis": {
+        "hypothesis_id": "spy_trend_defense_fallback_defensive",
+        "trial_idx": 4,
+        "family": "vol_breakout_collar",
+        "universe": [
+          "SPY"
+        ],
+        "defense_symbol": "CASH_IRX",
+        "fast_window": 30,
+        "slow_window": 160,
+        "vol_lookback": 21,
+        "vol_target": 0.068,
+        "max_gross_weight": 1.0,
+        "drawdown_brake_pct": 6.5,
+        "cooldown_days": 11,
+        "rebalance_buffer": 0.08,
+        "rsi_window": 14,
+        "rsi_entry_max": 72.0,
+        "defense_allocation_cap": 0.0,
+        "top_k_assets": 1,
+        "rationale": "Refinement #4 addressing ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'PARAMETER_PLATEAU_STABILITY', 'COST_STRESS_30BPS_SURVIVAL']: family->vol_breakout_collar, windows->(30,160), buffer->0.08"
+      },
+      "oos_vault_report": {
+        "oos_start": "2024-01-16",
+        "oos_end": "2026-10-30",
+        "trading_days": 702,
+        "guarded_policy_metrics": {
+          "split_name": "oos_vault_10bps",
+          "start_date": "2024-01-16",
+          "end_date": "2026-10-30",
+          "trading_days": 702,
+          "total_return_pct": 16.864,
+          "cagr_pct": 5.754,
+          "excess_sharpe": 0.2499,
+          "sortino": 0.3248,
+          "calmar": 1.6474,
+          "max_drawdown_pct": 3.493,
+          "ann_vol_pct": 6.105,
+          "avg_risky_exposure_pct": 46.06,
+          "avg_defense_exposure_pct": 0.0,
+          "annual_turnover": 5.362,
+          "total_cost_bps": 149.99
+        },
+        "buy_and_hold_metrics": {
+          "split_name": "oos_buy_and_hold",
+          "start_date": "2024-01-16",
+          "end_date": "2026-10-30",
+          "trading_days": 702,
+          "total_return_pct": 63.726,
+          "cagr_pct": 19.361,
+          "excess_sharpe": 0.9447,
+          "sortino": 1.3904,
+          "calmar": 1.0323,
+          "max_drawdown_pct": 18.755,
+          "ann_vol_pct": 15.499,
+          "avg_risky_exposure_pct": 100.0,
+          "avg_defense_exposure_pct": 0.0,
+          "annual_turnover": 0.0,
+          "total_cost_bps": 0.0
+        },
+        "naive_overfit_metrics": {
+          "split_name": "oos_naive_overfit_loop",
+          "start_date": "2024-01-16",
+          "end_date": "2026-10-30",
+          "trading_days": 702,
+          "total_return_pct": 35.793,
+          "cagr_pct": 11.609,
+          "excess_sharpe": 0.7348,
+          "sortino": 1.0122,
+          "calmar": 1.159,
+          "max_drawdown_pct": 10.016,
+          "ann_vol_pct": 9.816,
+          "avg_risky_exposure_pct": 71.87,
+          "avg_defense_exposure_pct": 4.37,
+          "annual_turnover": 11.675,
+          "total_cost_bps": 328.19
+        },
+        "naive_overfit_hypothesis_id": "naive_is_reactive_fast",
+        "cost_sweep": {
+          "0_bps": {
+            "split_name": "oos_vault_0bps",
+            "start_date": "2024-01-16",
+            "end_date": "2026-10-30",
+            "trading_days": 702,
+            "total_return_pct": 18.633,
+            "cagr_pct": 6.326,
+            "excess_sharpe": 0.3386,
+            "sortino": 0.4421,
+            "calmar": 1.8907,
+            "max_drawdown_pct": 3.346,
+            "ann_vol_pct": 6.099,
+            "avg_risky_exposure_pct": 46.06,
+            "avg_defense_exposure_pct": 0.0,
+            "annual_turnover": 5.36,
+            "total_cost_bps": 0.63
+          },
+          "5_bps": {
+            "split_name": "oos_vault_5bps",
+            "start_date": "2024-01-16",
+            "end_date": "2026-10-30",
+            "trading_days": 702,
+            "total_return_pct": 17.75,
+            "cagr_pct": 6.041,
+            "excess_sharpe": 0.2945,
+            "sortino": 0.3836,
+            "calmar": 1.7668,
+            "max_drawdown_pct": 3.419,
+            "ann_vol_pct": 6.102,
+            "avg_risky_exposure_pct": 46.06,
+            "avg_defense_exposure_pct": 0.0,
+            "annual_turnover": 5.36,
+            "total_cost_bps": 75.29
+          },
+          "10_bps": {
+            "split_name": "oos_vault_10bps",
+            "start_date": "2024-01-16",
+            "end_date": "2026-10-30",
+            "trading_days": 702,
+            "total_return_pct": 16.864,
+            "cagr_pct": 5.754,
+            "excess_sharpe": 0.2499,
+            "sortino": 0.3248,
+            "calmar": 1.6474,
+            "max_drawdown_pct": 3.493,
+            "ann_vol_pct": 6.105,
+            "avg_risky_exposure_pct": 46.06,
+            "avg_defense_exposure_pct": 0.0,
+            "annual_turnover": 5.362,
+            "total_cost_bps": 149.99
+          },
+          "15_bps": {
+            "split_name": "oos_vault_15bps",
+            "start_date": "2024-01-16",
+            "end_date": "2026-10-30",
+            "trading_days": 702,
+            "total_return_pct": 15.98,
+            "cagr_pct": 5.466,
+            "excess_sharpe": 0.2052,
+            "sortino": 0.266,
+            "calmar": 1.5328,
+            "max_drawdown_pct": 3.566,
+            "ann_vol_pct": 6.109,
+            "avg_risky_exposure_pct": 46.06,
+            "avg_defense_exposure_pct": 0.0,
+            "annual_turnover": 5.364,
+            "total_cost_bps": 224.76
+          },
+          "30_bps": {
+            "split_name": "oos_vault_30bps",
+            "start_date": "2024-01-16",
+            "end_date": "2026-10-30",
+            "trading_days": 702,
+            "total_return_pct": 13.364,
+            "cagr_pct": 4.606,
+            "excess_sharpe": 0.0711,
+            "sortino": 0.0915,
+            "calmar": 1.1482,
+            "max_drawdown_pct": 4.011,
+            "ann_vol_pct": 6.124,
+            "avg_risky_exposure_pct": 46.05,
+            "avg_defense_exposure_pct": 0.0,
+            "annual_turnover": 5.37,
+            "total_cost_bps": 449.4
+          }
+        },
+        "sub_regimes": [
+          {
+            "regime_label": "2024_Expansion",
+            "start_date": "2024-01-16",
+            "end_date": "2024-12-31",
+            "trading_days": 243,
+            "strategy_return_pct": 9.72,
+            "strategy_sharpe": 0.7509,
+            "strategy_max_dd_pct": 3.313,
+            "benchmark_return_pct": 24.528,
+            "benchmark_sharpe": 1.4707,
+            "benchmark_max_dd_pct": 8.406
+          },
+          {
+            "regime_label": "2025_2026_Vol_Regime",
+            "start_date": "2025-01-02",
+            "end_date": "2026-10-30",
+            "trading_days": 459,
+            "strategy_return_pct": 6.511,
+            "strategy_sharpe": -0.0434,
+            "strategy_max_dd_pct": 3.19,
+            "benchmark_return_pct": 31.478,
+            "benchmark_sharpe": 0.7454,
+            "benchmark_max_dd_pct": 18.755
+          }
+        ],
+        "max_dd_reduction_vs_bh_pct": 81.38,
+        "sharpe_delta_vs_naive": -0.4849
+      },
+      "trace_log": [
+        {
+          "timestamp_utc": "2026-12-16T08:51:14.876507+00:00",
+          "stage": "PARALLEL_RECONNAISSANCE",
+          "agent_name": "ParallelQuantTeam",
+          "trial_idx": 0,
+          "status": "COMPLETED",
+          "summary": "Regime=CALM, Vol21=9.258%, RF=5.18%",
+          "payload_sha256": "ec3db49b32dfd8e7"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:14.876507+00:00",
+          "stage": "STRATEGIST_PRIOR",
+          "agent_name": "StrategistAgent",
+          "trial_idx": 1,
+          "status": "PROPOSED",
+          "summary": "Proposed trend_defensive_allocation (spy_trend_defense_trial_1, vol_target=0.112)",
+          "payload_sha256": "d92d6202de66751f"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:15.109731+00:00",
+          "stage": "BACKTEST_EVALUATION",
+          "agent_name": "A2ABacktester",
+          "trial_idx": 1,
+          "status": "EVALUATED",
+          "summary": "IS Sharpe=0.651, Val Sharpe=-0.346, Val DD=7.83%, DSR=0.314",
+          "payload_sha256": "b661f41e35acf26b"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:15.109731+00:00",
+          "stage": "ADVERSARIAL_RISK_GATE",
+          "agent_name": "RiskGovernorAgent",
+          "trial_idx": 1,
+          "status": "REJECTED",
+          "summary": "REJECTED trial #1 (trend_defensive_allocation): failed ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'PARAMETER_PLATEAU_STABILITY', 'COST_STRESS_30BPS_SURVIVAL']. Val Sharpe=-0.346, Val MaxDD=7.83%, DSR=0.314.",
+          "payload_sha256": "915684cf9b5e5b19"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:15.109731+00:00",
+          "stage": "TRUST_REGION_REFINEMENT",
+          "agent_name": "StrategyDevAgent",
+          "trial_idx": 2,
+          "status": "REFINED",
+          "summary": "Refinement #2 addressing ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'PARAMETER_PLATEAU_STABILITY', 'COST_STRESS_30BPS_SURVIVAL']: windows->(20,100), buffer->0.065, defense->CASH_IRX (stock-bond corr > 0.15)",
+          "payload_sha256": "aee7e1763b806e63"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:15.287660+00:00",
+          "stage": "BACKTEST_EVALUATION",
+          "agent_name": "A2ABacktester",
+          "trial_idx": 2,
+          "status": "EVALUATED",
+          "summary": "IS Sharpe=0.589, Val Sharpe=-0.098, Val DD=8.06%, DSR=0.375",
+          "payload_sha256": "cab2ea162c24cc94"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:15.287660+00:00",
+          "stage": "ADVERSARIAL_RISK_GATE",
+          "agent_name": "RiskGovernorAgent",
+          "trial_idx": 2,
+          "status": "REJECTED",
+          "summary": "REJECTED trial #2 (trend_defensive_allocation): failed ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'PARAMETER_PLATEAU_STABILITY', 'COST_STRESS_30BPS_SURVIVAL']. Val Sharpe=-0.098, Val MaxDD=8.06%, DSR=0.375.",
+          "payload_sha256": "f2fec0d654c0e806"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:15.287660+00:00",
+          "stage": "TRUST_REGION_REFINEMENT",
+          "agent_name": "StrategyDevAgent",
+          "trial_idx": 3,
+          "status": "REFINED",
+          "summary": "Refinement #3 addressing ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'PARAMETER_PLATEAU_STABILITY', 'COST_STRESS_30BPS_SURVIVAL']: family->dual_momentum_rotation, windows->(25,130), buffer->0.08",
+          "payload_sha256": "01e73b774eba1651"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:15.556963+00:00",
+          "stage": "BACKTEST_EVALUATION",
+          "agent_name": "A2ABacktester",
+          "trial_idx": 3,
+          "status": "EVALUATED",
+          "summary": "IS Sharpe=0.499, Val Sharpe=0.112, Val DD=7.88%, DSR=0.444",
+          "payload_sha256": "8efdc3038d091bf8"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:15.556963+00:00",
+          "stage": "ADVERSARIAL_RISK_GATE",
+          "agent_name": "RiskGovernorAgent",
+          "trial_idx": 3,
+          "status": "REJECTED",
+          "summary": "REJECTED trial #3 (dual_momentum_rotation): failed ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'PARAMETER_PLATEAU_STABILITY', 'COST_STRESS_30BPS_SURVIVAL']. Val Sharpe=0.112, Val MaxDD=7.88%, DSR=0.444.",
+          "payload_sha256": "7449ea9ed873cd12"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:15.556963+00:00",
+          "stage": "TRUST_REGION_REFINEMENT",
+          "agent_name": "StrategyDevAgent",
+          "trial_idx": 4,
+          "status": "REFINED",
+          "summary": "Refinement #4 addressing ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'PARAMETER_PLATEAU_STABILITY', 'COST_STRESS_30BPS_SURVIVAL']: family->vol_breakout_collar, windows->(30,160), buffer->0.08",
+          "payload_sha256": "3ac836fa157564be"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:15.821914+00:00",
+          "stage": "BACKTEST_EVALUATION",
+          "agent_name": "A2ABacktester",
+          "trial_idx": 4,
+          "status": "EVALUATED",
+          "summary": "IS Sharpe=0.485, Val Sharpe=0.164, Val DD=7.44%, DSR=0.445",
+          "payload_sha256": "fa7a1ed5ef2ab651"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:15.821914+00:00",
+          "stage": "ADVERSARIAL_RISK_GATE",
+          "agent_name": "RiskGovernorAgent",
+          "trial_idx": 4,
+          "status": "REJECTED",
+          "summary": "REJECTED trial #4 (vol_breakout_collar): failed ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'PARAMETER_PLATEAU_STABILITY', 'COST_STRESS_30BPS_SURVIVAL']. Val Sharpe=0.164, Val MaxDD=7.44%, DSR=0.445.",
+          "payload_sha256": "d69b19c59344f60a"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:15.825994+00:00",
+          "stage": "TRUST_REGION_REFINEMENT",
+          "agent_name": "StrategyDevAgent",
+          "trial_idx": 5,
+          "status": "REFINED",
+          "summary": "Refinement #5 addressing ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'PARAMETER_PLATEAU_STABILITY', 'COST_STRESS_30BPS_SURVIVAL']: family->dual_momentum_rotation, windows->(35,180), buffer->0.08",
+          "payload_sha256": "d3e3afb3950aa817"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:16.095616+00:00",
+          "stage": "BACKTEST_EVALUATION",
+          "agent_name": "A2ABacktester",
+          "trial_idx": 5,
+          "status": "EVALUATED",
+          "summary": "IS Sharpe=0.317, Val Sharpe=-0.496, Val DD=8.34%, DSR=0.132",
+          "payload_sha256": "1a337623a8ded136"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:16.095616+00:00",
+          "stage": "ADVERSARIAL_RISK_GATE",
+          "agent_name": "RiskGovernorAgent",
+          "trial_idx": 5,
+          "status": "REJECTED",
+          "summary": "REJECTED trial #5 (dual_momentum_rotation): failed ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'PARAMETER_PLATEAU_STABILITY', 'COST_STRESS_30BPS_SURVIVAL']. Val Sharpe=-0.496, Val MaxDD=8.34%, DSR=0.132.",
+          "payload_sha256": "7e3fb3eaa7f7ac41"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:16.663814+00:00",
+          "stage": "OOS_VAULT_UNSEAL",
+          "agent_name": "OOSVaultEvaluator",
+          "trial_idx": 4,
+          "status": "VERIFIED",
+          "summary": "Locked OOS (2024-01-16..2026-10-30): Guarded Sharpe=0.250 vs Naive Loop=0.735, MaxDD=3.49% (-81.4% vs B&H)",
+          "payload_sha256": "b069db0ab14dc01f"
+        }
+      ]
+    },
+    {
+      "mandate": {
+        "mandate_id": "qqq_convexity_guard",
+        "mandate_text": "Nasdaq-100 sleeve with dynamic drawdown braking and bond/gold defense.",
+        "universe": [
+          "QQQ"
+        ],
+        "defense_symbol": "TLT_GLD_50_50",
+        "as_of_research": "2023-12-29",
+        "max_val_drawdown_pct": 12.0,
+        "target_vol": 0.1,
+        "min_val_to_is_sharpe_ratio": 0.5,
+        "min_deflated_sharpe": 0.7,
+        "min_plateau_retention": 0.6,
+        "min_cost_stress_sharpe": 0.35,
+        "fee_bps": 10.0,
+        "impact_coeff": 0.1,
+        "max_trials": 5,
+        "splits": {
+          "in_sample_end": "2021-12-31",
+          "purge_days": 10,
+          "val_end": "2023-12-31"
+        }
+      },
+      "regime_telemetry": {
+        "as_of": "2023-12-29",
+        "anchor_symbol": "SPY",
+        "regime_state": "CALM",
+        "rf_annual_pct": 5.18,
+        "realized_vol_21d_pct": 9.258,
+        "realized_vol_63d_pct": 12.089,
+        "vol_ratio_21_63": 0.766,
+        "trailing_drawdown_pct": 0.289,
+        "equity_bond_corr_63d": 0.3493
+      },
+      "factor_snapshots": [
+        {
+          "symbol": "QQQ",
+          "as_of": "2023-12-29",
+          "last_adj_close": 403.672,
+          "mom_21d_pct": 5.32,
+          "mom_63d_pct": 14.59,
+          "mom_126d_pct": 11.3,
+          "rsi_14": 69.12,
+          "macd_hist_pct": 0.0159,
+          "ewma_vol_ann_pct": 11.45,
+          "garman_klass_vol_pct": 8.97,
+          "trend_above_sma200": true
+        }
+      ],
+      "cost_estimate": {
+        "as_of": "2023-12-29",
+        "per_symbol_avg_dollar_vol_m": {
+          "QQQ": 18109.15
+        },
+        "estimated_one_way_fee_bps": 10.0,
+        "estimated_slippage_stress_bps": 15.0,
+        "recommended_rebalance_buffer": 0.03
+      },
+      "trial_history": [
+        {
+          "hypothesis": {
+            "hypothesis_id": "qqq_convexity_guard_trial_1",
+            "trial_idx": 1,
+            "family": "trend_defensive_allocation",
+            "universe": [
+              "QQQ"
+            ],
+            "defense_symbol": "TLT_GLD_50_50",
+            "fast_window": 15,
+            "slow_window": 70,
+            "vol_lookback": 21,
+            "vol_target": 0.125,
+            "max_gross_weight": 1.0,
+            "drawdown_brake_pct": 11.4,
+            "cooldown_days": 5,
+            "rebalance_buffer": 0.05,
+            "rsi_window": 14,
+            "rsi_entry_max": 72.0,
+            "defense_allocation_cap": 0.3,
+            "top_k_assets": 1,
+            "rationale": "Single/narrow equity sleeve starting with trend-defensive vol targeting prior to verify drawdown bounds."
+          },
+          "in_sample": {
+            "split_name": "in_sample",
+            "start_date": "2018-01-02",
+            "end_date": "2021-12-31",
+            "trading_days": 1008,
+            "total_return_pct": 34.55,
+            "cagr_pct": 7.701,
+            "excess_sharpe": 0.6282,
+            "sortino": 0.811,
+            "calmar": 0.7729,
+            "max_drawdown_pct": 9.964,
+            "ann_vol_pct": 11.068,
+            "avg_risky_exposure_pct": 53.69,
+            "avg_defense_exposure_pct": 9.53,
+            "annual_turnover": 8.819,
+            "total_cost_bps": 355.31
+          },
+          "validation": {
+            "split_name": "purged_validation",
+            "start_date": "2022-01-14",
+            "end_date": "2023-12-29",
+            "trading_days": 492,
+            "total_return_pct": 20.239,
+            "cagr_pct": 9.9,
+            "excess_sharpe": 0.7356,
+            "sortino": 1.1089,
+            "calmar": 1.6089,
+            "max_drawdown_pct": 6.153,
+            "ann_vol_pct": 8.461,
+            "avg_risky_exposure_pct": 33.73,
+            "avg_defense_exposure_pct": 8.11,
+            "annual_turnover": 6.597,
+            "total_cost_bps": 129.67
+          },
+          "val_cost_stress_30bps": {
+            "split_name": "purged_val_30bps_stress",
+            "start_date": "2022-01-14",
+            "end_date": "2023-12-29",
+            "trading_days": 492,
+            "total_return_pct": 19.145,
+            "cagr_pct": 9.387,
+            "excess_sharpe": 0.6991,
+            "sortino": 1.0651,
+            "calmar": 1.4216,
+            "max_drawdown_pct": 6.603,
+            "ann_vol_pct": 8.202,
+            "avg_risky_exposure_pct": 32.51,
+            "avg_defense_exposure_pct": 8.11,
+            "annual_turnover": 6.236,
+            "total_cost_bps": 366.89
+          },
+          "is_to_val_sharpe_ratio": 1.171,
+          "deflated_sharpe_ratio": 0.8485,
+          "probabilistic_sharpe_ratio": 0.8485,
+          "plateau_min_sharpe": 0.5639,
+          "plateau_retention": 0.9473,
+          "n_trials_cumulative": 1,
+          "gates": [
+            {
+              "gate_name": "VAL_MAX_DRAWDOWN",
+              "passed": true,
+              "observed": 6.153,
+              "threshold": "<= 12.00%",
+              "detail": "Purged validation (2022-2023 bear/recovery) max drawdown budget."
+            },
+            {
+              "gate_name": "IS_TO_VAL_SHARPE_RETENTION",
+              "passed": true,
+              "observed": 1.171,
+              "threshold": ">= 0.50",
+              "detail": "Prevents in-sample curve-fitting collapse across regime shift."
+            },
+            {
+              "gate_name": "DEFLATED_SHARPE_RATIO",
+              "passed": true,
+              "observed": 0.8485,
+              "threshold": ">= 0.70 (N=1 trials)",
+              "detail": "Bailey-Lopez de Prado DSR correcting for loop search multiplicity."
+            },
+            {
+              "gate_name": "PARAMETER_PLATEAU_STABILITY",
+              "passed": true,
+              "observed": 0.9473,
+              "threshold": ">= 0.60 & nbr_min > 0",
+              "detail": "Ensures parameter robustness over neighbor grid rather than isolated spike."
+            },
+            {
+              "gate_name": "COST_STRESS_30BPS_SURVIVAL",
+              "passed": true,
+              "observed": 0.6991,
+              "threshold": ">= 0.35 Excess Sharpe @ 30 bps",
+              "detail": "Survivability under triple slippage stress + squared-root impact."
+            }
+          ],
+          "all_gates_passed": true
+        }
+      ],
+      "risk_decisions": [
+        {
+          "trial_idx": 1,
+          "status": "APPROVED",
+          "failing_gates": [],
+          "refinement_directives": [],
+          "decision_rationale": "APPROVED trial #1 (trend_defensive_allocation): Val Sharpe=0.736, Val MaxDD=6.15% <= 12.0%, DSR(N=1)=0.849, 30bps Stress Sharpe=0.699."
+        }
+      ],
+      "final_status": "APPROVED",
+      "approved_hypothesis": {
+        "hypothesis_id": "qqq_convexity_guard_trial_1",
+        "trial_idx": 1,
+        "family": "trend_defensive_allocation",
+        "universe": [
+          "QQQ"
+        ],
+        "defense_symbol": "TLT_GLD_50_50",
+        "fast_window": 15,
+        "slow_window": 70,
+        "vol_lookback": 21,
+        "vol_target": 0.125,
+        "max_gross_weight": 1.0,
+        "drawdown_brake_pct": 11.4,
+        "cooldown_days": 5,
+        "rebalance_buffer": 0.05,
+        "rsi_window": 14,
+        "rsi_entry_max": 72.0,
+        "defense_allocation_cap": 0.3,
+        "top_k_assets": 1,
+        "rationale": "Single/narrow equity sleeve starting with trend-defensive vol targeting prior to verify drawdown bounds."
+      },
+      "oos_vault_report": {
+        "oos_start": "2024-01-16",
+        "oos_end": "2026-10-30",
+        "trading_days": 702,
+        "guarded_policy_metrics": {
+          "split_name": "oos_vault_10bps",
+          "start_date": "2024-01-16",
+          "end_date": "2026-10-30",
+          "trading_days": 702,
+          "total_return_pct": 23.532,
+          "cagr_pct": 7.881,
+          "excess_sharpe": 0.3542,
+          "sortino": 0.4733,
+          "calmar": 0.7796,
+          "max_drawdown_pct": 10.11,
+          "ann_vol_pct": 11.169,
+          "avg_risky_exposure_pct": 54.37,
+          "avg_defense_exposure_pct": 11.14,
+          "annual_turnover": 9.48,
+          "total_cost_bps": 265.83
+        },
+        "buy_and_hold_metrics": {
+          "split_name": "oos_buy_and_hold",
+          "start_date": "2024-01-16",
+          "end_date": "2026-10-30",
+          "trading_days": 702,
+          "total_return_pct": 71.036,
+          "cagr_pct": 21.247,
+          "excess_sharpe": 0.8204,
+          "sortino": 1.1903,
+          "calmar": 0.9332,
+          "max_drawdown_pct": 22.768,
+          "ann_vol_pct": 20.969,
+          "avg_risky_exposure_pct": 100.0,
+          "avg_defense_exposure_pct": 0.0,
+          "annual_turnover": 0.0,
+          "total_cost_bps": 0.0
+        },
+        "naive_overfit_metrics": {
+          "split_name": "oos_naive_overfit_loop",
+          "start_date": "2024-01-16",
+          "end_date": "2026-10-30",
+          "trading_days": 702,
+          "total_return_pct": 45.014,
+          "cagr_pct": 14.273,
+          "excess_sharpe": 0.7427,
+          "sortino": 1.0042,
+          "calmar": 1.2469,
+          "max_drawdown_pct": 11.446,
+          "ann_vol_pct": 13.462,
+          "avg_risky_exposure_pct": 67.59,
+          "avg_defense_exposure_pct": 9.18,
+          "annual_turnover": 12.744,
+          "total_cost_bps": 358.45
+        },
+        "naive_overfit_hypothesis_id": "naive_is_reactive_fast",
+        "cost_sweep": {
+          "0_bps": {
+            "split_name": "oos_vault_0bps",
+            "start_date": "2024-01-16",
+            "end_date": "2026-10-30",
+            "trading_days": 702,
+            "total_return_pct": 26.724,
+            "cagr_pct": 8.874,
+            "excess_sharpe": 0.4334,
+            "sortino": 0.5806,
+            "calmar": 0.8972,
+            "max_drawdown_pct": 9.89,
+            "ann_vol_pct": 11.268,
+            "avg_risky_exposure_pct": 54.99,
+            "avg_defense_exposure_pct": 10.98,
+            "annual_turnover": 9.739,
+            "total_cost_bps": 1.83
+          },
+          "5_bps": {
+            "split_name": "oos_vault_5bps",
+            "start_date": "2024-01-16",
+            "end_date": "2026-10-30",
+            "trading_days": 702,
+            "total_return_pct": 25.216,
+            "cagr_pct": 8.407,
+            "excess_sharpe": 0.3959,
+            "sortino": 0.5295,
+            "calmar": 0.841,
+            "max_drawdown_pct": 9.996,
+            "ann_vol_pct": 11.244,
+            "avg_risky_exposure_pct": 54.79,
+            "avg_defense_exposure_pct": 11.0,
+            "annual_turnover": 9.577,
+            "total_cost_bps": 135.19
+          },
+          "10_bps": {
+            "split_name": "oos_vault_10bps",
+            "start_date": "2024-01-16",
+            "end_date": "2026-10-30",
+            "trading_days": 702,
+            "total_return_pct": 23.532,
+            "cagr_pct": 7.881,
+            "excess_sharpe": 0.3542,
+            "sortino": 0.4733,
+            "calmar": 0.7796,
+            "max_drawdown_pct": 10.11,
+            "ann_vol_pct": 11.169,
+            "avg_risky_exposure_pct": 54.37,
+            "avg_defense_exposure_pct": 11.14,
+            "annual_turnover": 9.48,
+            "total_cost_bps": 265.83
+          },
+          "15_bps": {
+            "split_name": "oos_vault_15bps",
+            "start_date": "2024-01-16",
+            "end_date": "2026-10-30",
+            "trading_days": 702,
+            "total_return_pct": 22.186,
+            "cagr_pct": 7.458,
+            "excess_sharpe": 0.3195,
+            "sortino": 0.4262,
+            "calmar": 0.7314,
+            "max_drawdown_pct": 10.198,
+            "ann_vol_pct": 11.141,
+            "avg_risky_exposure_pct": 54.14,
+            "avg_defense_exposure_pct": 10.95,
+            "annual_turnover": 9.475,
+            "total_cost_bps": 397.66
+          },
+          "30_bps": {
+            "split_name": "oos_vault_30bps",
+            "start_date": "2024-01-16",
+            "end_date": "2026-10-30",
+            "trading_days": 702,
+            "total_return_pct": 16.888,
+            "cagr_pct": 5.762,
+            "excess_sharpe": 0.1778,
+            "sortino": 0.2351,
+            "calmar": 0.5404,
+            "max_drawdown_pct": 10.661,
+            "ann_vol_pct": 10.952,
+            "avg_risky_exposure_pct": 52.68,
+            "avg_defense_exposure_pct": 11.23,
+            "annual_turnover": 9.574,
+            "total_cost_bps": 801.78
+          }
+        },
+        "sub_regimes": [
+          {
+            "regime_label": "2024_Expansion",
+            "start_date": "2024-01-16",
+            "end_date": "2024-12-31",
+            "trading_days": 243,
+            "strategy_return_pct": 6.464,
+            "strategy_sharpe": 0.1893,
+            "strategy_max_dd_pct": 8.837,
+            "benchmark_return_pct": 25.566,
+            "benchmark_sharpe": 1.1234,
+            "benchmark_max_dd_pct": 13.558
+          },
+          {
+            "regime_label": "2025_2026_Vol_Regime",
+            "start_date": "2025-01-02",
+            "end_date": "2026-10-30",
+            "trading_days": 459,
+            "strategy_return_pct": 16.031,
+            "strategy_sharpe": 0.4522,
+            "strategy_max_dd_pct": 10.11,
+            "benchmark_return_pct": 36.212,
+            "benchmark_sharpe": 0.6957,
+            "benchmark_max_dd_pct": 22.768
+          }
+        ],
+        "max_dd_reduction_vs_bh_pct": 55.6,
+        "sharpe_delta_vs_naive": -0.3885
+      },
+      "trace_log": [
+        {
+          "timestamp_utc": "2026-12-16T08:51:16.808242+00:00",
+          "stage": "PARALLEL_RECONNAISSANCE",
+          "agent_name": "ParallelQuantTeam",
+          "trial_idx": 0,
+          "status": "COMPLETED",
+          "summary": "Regime=CALM, Vol21=9.258%, RF=5.18%",
+          "payload_sha256": "ec3db49b32dfd8e7"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:16.808242+00:00",
+          "stage": "STRATEGIST_PRIOR",
+          "agent_name": "StrategistAgent",
+          "trial_idx": 1,
+          "status": "PROPOSED",
+          "summary": "Proposed trend_defensive_allocation (qqq_convexity_guard_trial_1, vol_target=0.125)",
+          "payload_sha256": "9089d756f995df3e"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:17.193203+00:00",
+          "stage": "BACKTEST_EVALUATION",
+          "agent_name": "A2ABacktester",
+          "trial_idx": 1,
+          "status": "EVALUATED",
+          "summary": "IS Sharpe=0.628, Val Sharpe=0.736, Val DD=6.15%, DSR=0.849",
+          "payload_sha256": "c700e5c0478af50f"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:17.193203+00:00",
+          "stage": "ADVERSARIAL_RISK_GATE",
+          "agent_name": "RiskGovernorAgent",
+          "trial_idx": 1,
+          "status": "APPROVED",
+          "summary": "APPROVED trial #1 (trend_defensive_allocation): Val Sharpe=0.736, Val MaxDD=6.15% <= 12.0%, DSR(N=1)=0.849, 30bps Stress Sharpe=0.699.",
+          "payload_sha256": "f59bb5d03dbbe73b"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:17.193203+00:00",
+          "stage": "LOOP_EXIT",
+          "agent_name": "ApprovalGate",
+          "trial_idx": 1,
+          "status": "EXITED",
+          "summary": "Hypothesis 'qqq_convexity_guard_trial_1' cleared all purged-validation & DSR gates.",
+          "payload_sha256": "e4fb0c1bf67ebb15"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:17.793176+00:00",
+          "stage": "OOS_VAULT_UNSEAL",
+          "agent_name": "OOSVaultEvaluator",
+          "trial_idx": 1,
+          "status": "VERIFIED",
+          "summary": "Locked OOS (2024-01-16..2026-10-30): Guarded Sharpe=0.354 vs Naive Loop=0.743, MaxDD=10.11% (-55.6% vs B&H)",
+          "payload_sha256": "27091da798ea808a"
+        }
+      ]
+    },
+    {
+      "mandate": {
+        "mandate_id": "multi_asset_rotation",
+        "mandate_text": "Cross-asset ETF momentum rotation across SPY, QQQ, IWM, XLK, XLF, XLE with TLT_GLD defense.",
+        "universe": [
+          "SPY",
+          "QQQ",
+          "IWM",
+          "XLK",
+          "XLF",
+          "XLE"
+        ],
+        "defense_symbol": "TLT_GLD_50_50",
+        "as_of_research": "2023-12-29",
+        "max_val_drawdown_pct": 12.0,
+        "target_vol": 0.1,
+        "min_val_to_is_sharpe_ratio": 0.5,
+        "min_deflated_sharpe": 0.7,
+        "min_plateau_retention": 0.6,
+        "min_cost_stress_sharpe": 0.35,
+        "fee_bps": 10.0,
+        "impact_coeff": 0.1,
+        "max_trials": 5,
+        "splits": {
+          "in_sample_end": "2021-12-31",
+          "purge_days": 10,
+          "val_end": "2023-12-31"
+        }
+      },
+      "regime_telemetry": {
+        "as_of": "2023-12-29",
+        "anchor_symbol": "SPY",
+        "regime_state": "CALM",
+        "rf_annual_pct": 5.18,
+        "realized_vol_21d_pct": 9.258,
+        "realized_vol_63d_pct": 12.089,
+        "vol_ratio_21_63": 0.766,
+        "trailing_drawdown_pct": 0.289,
+        "equity_bond_corr_63d": 0.3493
+      },
+      "factor_snapshots": [
+        {
+          "symbol": "SPY",
+          "as_of": "2023-12-29",
+          "last_adj_close": 460.248,
+          "mom_21d_pct": 4.98,
+          "mom_63d_pct": 11.64,
+          "mom_126d_pct": 8.04,
+          "rsi_14": 70.54,
+          "macd_hist_pct": -0.0074,
+          "ewma_vol_ann_pct": 9.5,
+          "garman_klass_vol_pct": 7.15,
+          "trend_above_sma200": true
+        },
+        {
+          "symbol": "QQQ",
+          "as_of": "2023-12-29",
+          "last_adj_close": 403.672,
+          "mom_21d_pct": 5.32,
+          "mom_63d_pct": 14.59,
+          "mom_126d_pct": 11.3,
+          "rsi_14": 69.12,
+          "macd_hist_pct": 0.0159,
+          "ewma_vol_ann_pct": 11.45,
+          "garman_klass_vol_pct": 8.97,
+          "trend_above_sma200": true
+        },
+        {
+          "symbol": "IWM",
+          "as_of": "2023-12-29",
+          "last_adj_close": 194.848,
+          "mom_21d_pct": 12.55,
+          "mom_63d_pct": 13.98,
+          "mom_126d_pct": 8.07,
+          "rsi_14": 65.89,
+          "macd_hist_pct": 0.1984,
+          "ewma_vol_ann_pct": 22.95,
+          "garman_klass_vol_pct": 14.42,
+          "trend_above_sma200": true
+        },
+        {
+          "symbol": "XLK",
+          "as_of": "2023-12-29",
+          "last_adj_close": 94.651,
+          "mom_21d_pct": 4.33,
+          "mom_63d_pct": 17.68,
+          "mom_126d_pct": 11.19,
+          "rsi_14": 67.61,
+          "macd_hist_pct": -0.1175,
+          "ewma_vol_ann_pct": 11.14,
+          "garman_klass_vol_pct": 9.97,
+          "trend_above_sma200": true
+        },
+        {
+          "symbol": "XLF",
+          "as_of": "2023-12-29",
+          "last_adj_close": 36.069,
+          "mom_21d_pct": 6.44,
+          "mom_63d_pct": 13.92,
+          "mom_126d_pct": 12.59,
+          "rsi_14": 70.19,
+          "macd_hist_pct": -0.0562,
+          "ewma_vol_ann_pct": 11.6,
+          "garman_klass_vol_pct": 7.88,
+          "trend_above_sma200": true
+        },
+        {
+          "symbol": "XLE",
+          "as_of": "2023-12-29",
+          "last_adj_close": 38.5,
+          "mom_21d_pct": 0.74,
+          "mom_63d_pct": -6.36,
+          "mom_126d_pct": 5.05,
+          "rsi_14": 49.56,
+          "macd_hist_pct": 0.252,
+          "ewma_vol_ann_pct": 17.43,
+          "garman_klass_vol_pct": 12.87,
+          "trend_above_sma200": true
+        }
+      ],
+      "cost_estimate": {
+        "as_of": "2023-12-29",
+        "per_symbol_avg_dollar_vol_m": {
+          "SPY": 34994.02,
+          "QQQ": 18109.15,
+          "IWM": 7146.74,
+          "XLK": 1228.86,
+          "XLF": 1384.05,
+          "XLE": 1617.33
+        },
+        "estimated_one_way_fee_bps": 10.0,
+        "estimated_slippage_stress_bps": 15.0,
+        "recommended_rebalance_buffer": 0.03
+      },
+      "trial_history": [
+        {
+          "hypothesis": {
+            "hypothesis_id": "multi_asset_rotation_trial_1",
+            "trial_idx": 1,
+            "family": "dual_momentum_rotation",
+            "universe": [
+              "SPY",
+              "QQQ",
+              "IWM",
+              "XLK",
+              "XLF",
+              "XLE"
+            ],
+            "defense_symbol": "TLT_GLD_50_50",
+            "fast_window": 20,
+            "slow_window": 90,
+            "vol_lookback": 21,
+            "vol_target": 0.125,
+            "max_gross_weight": 1.0,
+            "drawdown_brake_pct": 11.4,
+            "cooldown_days": 5,
+            "rebalance_buffer": 0.05,
+            "rsi_window": 14,
+            "rsi_entry_max": 72.0,
+            "defense_allocation_cap": 0.3,
+            "top_k_assets": 3,
+            "rationale": "Multi-asset universe (6 assets) under CALM regime: start with cross-sectional dual-momentum rotation into top-k positive trend assets + ^IRX/TLT_GLD_50_50 buffer."
+          },
+          "in_sample": {
+            "split_name": "in_sample",
+            "start_date": "2018-01-02",
+            "end_date": "2021-12-31",
+            "trading_days": 1008,
+            "total_return_pct": 37.056,
+            "cagr_pct": 8.199,
+            "excess_sharpe": 0.7219,
+            "sortino": 0.9418,
+            "calmar": 0.8074,
+            "max_drawdown_pct": 10.156,
+            "ann_vol_pct": 10.129,
+            "avg_risky_exposure_pct": 54.11,
+            "avg_defense_exposure_pct": 9.5,
+            "annual_turnover": 13.651,
+            "total_cost_bps": 550.83
+          },
+          "validation": {
+            "split_name": "purged_validation",
+            "start_date": "2022-01-14",
+            "end_date": "2023-12-29",
+            "trading_days": 492,
+            "total_return_pct": 9.618,
+            "cagr_pct": 4.816,
+            "excess_sharpe": 0.1663,
+            "sortino": 0.2255,
+            "calmar": 0.4169,
+            "max_drawdown_pct": 11.55,
+            "ann_vol_pct": 9.427,
+            "avg_risky_exposure_pct": 39.01,
+            "avg_defense_exposure_pct": 8.85,
+            "annual_turnover": 12.177,
+            "total_cost_bps": 239.55
+          },
+          "val_cost_stress_30bps": {
+            "split_name": "purged_val_30bps_stress",
+            "start_date": "2022-01-14",
+            "end_date": "2023-12-29",
+            "trading_days": 492,
+            "total_return_pct": 4.031,
+            "cagr_pct": 2.045,
+            "excess_sharpe": -0.1244,
+            "sortino": -0.1654,
+            "calmar": 0.1722,
+            "max_drawdown_pct": 11.876,
+            "ann_vol_pct": 9.142,
+            "avg_risky_exposure_pct": 36.57,
+            "avg_defense_exposure_pct": 9.05,
+            "annual_turnover": 11.487,
+            "total_cost_bps": 676.15
+          },
+          "is_to_val_sharpe_ratio": 0.2304,
+          "deflated_sharpe_ratio": 0.5915,
+          "probabilistic_sharpe_ratio": 0.5915,
+          "plateau_min_sharpe": 0.1064,
+          "plateau_retention": 1.5493,
+          "n_trials_cumulative": 1,
+          "gates": [
+            {
+              "gate_name": "VAL_MAX_DRAWDOWN",
+              "passed": true,
+              "observed": 11.55,
+              "threshold": "<= 12.00%",
+              "detail": "Purged validation (2022-2023 bear/recovery) max drawdown budget."
+            },
+            {
+              "gate_name": "IS_TO_VAL_SHARPE_RETENTION",
+              "passed": false,
+              "observed": 0.2304,
+              "threshold": ">= 0.50",
+              "detail": "Prevents in-sample curve-fitting collapse across regime shift."
+            },
+            {
+              "gate_name": "DEFLATED_SHARPE_RATIO",
+              "passed": false,
+              "observed": 0.5915,
+              "threshold": ">= 0.70 (N=1 trials)",
+              "detail": "Bailey-Lopez de Prado DSR correcting for loop search multiplicity."
+            },
+            {
+              "gate_name": "PARAMETER_PLATEAU_STABILITY",
+              "passed": true,
+              "observed": 1.5493,
+              "threshold": ">= 0.60 & nbr_min > 0",
+              "detail": "Ensures parameter robustness over neighbor grid rather than isolated spike."
+            },
+            {
+              "gate_name": "COST_STRESS_30BPS_SURVIVAL",
+              "passed": false,
+              "observed": -0.1244,
+              "threshold": ">= 0.35 Excess Sharpe @ 30 bps",
+              "detail": "Survivability under triple slippage stress + squared-root impact."
+            }
+          ],
+          "all_gates_passed": false
+        },
+        {
+          "hypothesis": {
+            "hypothesis_id": "multi_asset_rotation_trial_2",
+            "trial_idx": 2,
+            "family": "dual_momentum_rotation",
+            "universe": [
+              "SPY",
+              "QQQ",
+              "IWM",
+              "XLK",
+              "XLF",
+              "XLE"
+            ],
+            "defense_symbol": "GLD",
+            "fast_window": 25,
+            "slow_window": 120,
+            "vol_lookback": 21,
+            "vol_target": 0.125,
+            "max_gross_weight": 1.0,
+            "drawdown_brake_pct": 11.4,
+            "cooldown_days": 7,
+            "rebalance_buffer": 0.065,
+            "rsi_window": 14,
+            "rsi_entry_max": 72.0,
+            "defense_allocation_cap": 0.3,
+            "top_k_assets": 3,
+            "rationale": "Refinement #2 addressing ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'COST_STRESS_30BPS_SURVIVAL']: windows->(25,120), buffer->0.065, defense->GLD (stock-bond corr > 0.15)"
+          },
+          "in_sample": {
+            "split_name": "in_sample",
+            "start_date": "2018-01-02",
+            "end_date": "2021-12-31",
+            "trading_days": 1008,
+            "total_return_pct": 45.95,
+            "cagr_pct": 9.914,
+            "excess_sharpe": 0.8949,
+            "sortino": 1.1832,
+            "calmar": 0.8603,
+            "max_drawdown_pct": 11.524,
+            "ann_vol_pct": 9.902,
+            "avg_risky_exposure_pct": 46.74,
+            "avg_defense_exposure_pct": 11.35,
+            "annual_turnover": 11.168,
+            "total_cost_bps": 450.31
+          },
+          "validation": {
+            "split_name": "purged_validation",
+            "start_date": "2022-01-14",
+            "end_date": "2023-12-29",
+            "trading_days": 492,
+            "total_return_pct": 13.715,
+            "cagr_pct": 6.804,
+            "excess_sharpe": 0.3346,
+            "sortino": 0.4634,
+            "calmar": 0.633,
+            "max_drawdown_pct": 10.75,
+            "ann_vol_pct": 10.684,
+            "avg_risky_exposure_pct": 46.32,
+            "avg_defense_exposure_pct": 12.86,
+            "annual_turnover": 11.14,
+            "total_cost_bps": 219.29
+          },
+          "val_cost_stress_30bps": {
+            "split_name": "purged_val_30bps_stress",
+            "start_date": "2022-01-14",
+            "end_date": "2023-12-29",
+            "trading_days": 492,
+            "total_return_pct": 7.191,
+            "cagr_pct": 3.621,
+            "excess_sharpe": 0.0502,
+            "sortino": 0.0682,
+            "calmar": 0.3334,
+            "max_drawdown_pct": 10.861,
+            "ann_vol_pct": 10.474,
+            "avg_risky_exposure_pct": 44.0,
+            "avg_defense_exposure_pct": 13.36,
+            "annual_turnover": 11.274,
+            "total_cost_bps": 663.89
+          },
+          "is_to_val_sharpe_ratio": 0.3739,
+          "deflated_sharpe_ratio": 0.612,
+          "probabilistic_sharpe_ratio": 0.6791,
+          "plateau_min_sharpe": 0.2947,
+          "plateau_retention": 1.021,
+          "n_trials_cumulative": 2,
+          "gates": [
+            {
+              "gate_name": "VAL_MAX_DRAWDOWN",
+              "passed": true,
+              "observed": 10.75,
+              "threshold": "<= 12.00%",
+              "detail": "Purged validation (2022-2023 bear/recovery) max drawdown budget."
+            },
+            {
+              "gate_name": "IS_TO_VAL_SHARPE_RETENTION",
+              "passed": false,
+              "observed": 0.3739,
+              "threshold": ">= 0.50",
+              "detail": "Prevents in-sample curve-fitting collapse across regime shift."
+            },
+            {
+              "gate_name": "DEFLATED_SHARPE_RATIO",
+              "passed": false,
+              "observed": 0.612,
+              "threshold": ">= 0.70 (N=2 trials)",
+              "detail": "Bailey-Lopez de Prado DSR correcting for loop search multiplicity."
+            },
+            {
+              "gate_name": "PARAMETER_PLATEAU_STABILITY",
+              "passed": true,
+              "observed": 1.021,
+              "threshold": ">= 0.60 & nbr_min > 0",
+              "detail": "Ensures parameter robustness over neighbor grid rather than isolated spike."
+            },
+            {
+              "gate_name": "COST_STRESS_30BPS_SURVIVAL",
+              "passed": false,
+              "observed": 0.0502,
+              "threshold": ">= 0.35 Excess Sharpe @ 30 bps",
+              "detail": "Survivability under triple slippage stress + squared-root impact."
+            }
+          ],
+          "all_gates_passed": false
+        },
+        {
+          "hypothesis": {
+            "hypothesis_id": "multi_asset_rotation_trial_3",
+            "trial_idx": 3,
+            "family": "dual_momentum_rotation",
+            "universe": [
+              "SPY",
+              "QQQ",
+              "IWM",
+              "XLK",
+              "XLF",
+              "XLE"
+            ],
+            "defense_symbol": "GLD",
+            "fast_window": 30,
+            "slow_window": 150,
+            "vol_lookback": 21,
+            "vol_target": 0.125,
+            "max_gross_weight": 1.0,
+            "drawdown_brake_pct": 11.4,
+            "cooldown_days": 9,
+            "rebalance_buffer": 0.08,
+            "rsi_window": 14,
+            "rsi_entry_max": 72.0,
+            "defense_allocation_cap": 0.3,
+            "top_k_assets": 3,
+            "rationale": "Refinement #3 addressing ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'COST_STRESS_30BPS_SURVIVAL']: windows->(30,150), buffer->0.08"
+          },
+          "in_sample": {
+            "split_name": "in_sample",
+            "start_date": "2018-01-02",
+            "end_date": "2021-12-31",
+            "trading_days": 1008,
+            "total_return_pct": 40.239,
+            "cagr_pct": 8.822,
+            "excess_sharpe": 0.7929,
+            "sortino": 1.0412,
+            "calmar": 0.7488,
+            "max_drawdown_pct": 11.781,
+            "ann_vol_pct": 9.92,
+            "avg_risky_exposure_pct": 44.81,
+            "avg_defense_exposure_pct": 11.33,
+            "annual_turnover": 9.569,
+            "total_cost_bps": 385.88
+          },
+          "validation": {
+            "split_name": "purged_validation",
+            "start_date": "2022-01-14",
+            "end_date": "2023-12-29",
+            "trading_days": 492,
+            "total_return_pct": 4.227,
+            "cagr_pct": 2.143,
+            "excess_sharpe": -0.1018,
+            "sortino": -0.1363,
+            "calmar": 0.1815,
+            "max_drawdown_pct": 11.807,
+            "ann_vol_pct": 9.707,
+            "avg_risky_exposure_pct": 37.56,
+            "avg_defense_exposure_pct": 13.81,
+            "annual_turnover": 8.474,
+            "total_cost_bps": 166.8
+          },
+          "val_cost_stress_30bps": {
+            "split_name": "purged_val_30bps_stress",
+            "start_date": "2022-01-14",
+            "end_date": "2023-12-29",
+            "trading_days": 492,
+            "total_return_pct": 0.235,
+            "cagr_pct": 0.12,
+            "excess_sharpe": -0.3063,
+            "sortino": -0.4039,
+            "calmar": 0.0101,
+            "max_drawdown_pct": 11.861,
+            "ann_vol_pct": 9.748,
+            "avg_risky_exposure_pct": 37.36,
+            "avg_defense_exposure_pct": 14.2,
+            "annual_turnover": 8.289,
+            "total_cost_bps": 488.12
+          },
+          "is_to_val_sharpe_ratio": -0.1284,
+          "deflated_sharpe_ratio": 0.3297,
+          "probabilistic_sharpe_ratio": 0.4434,
+          "plateau_min_sharpe": -0.2367,
+          "plateau_retention": 0.0,
+          "n_trials_cumulative": 3,
+          "gates": [
+            {
+              "gate_name": "VAL_MAX_DRAWDOWN",
+              "passed": true,
+              "observed": 11.807,
+              "threshold": "<= 12.00%",
+              "detail": "Purged validation (2022-2023 bear/recovery) max drawdown budget."
+            },
+            {
+              "gate_name": "IS_TO_VAL_SHARPE_RETENTION",
+              "passed": false,
+              "observed": -0.1284,
+              "threshold": ">= 0.50",
+              "detail": "Prevents in-sample curve-fitting collapse across regime shift."
+            },
+            {
+              "gate_name": "DEFLATED_SHARPE_RATIO",
+              "passed": false,
+              "observed": 0.3297,
+              "threshold": ">= 0.70 (N=3 trials)",
+              "detail": "Bailey-Lopez de Prado DSR correcting for loop search multiplicity."
+            },
+            {
+              "gate_name": "PARAMETER_PLATEAU_STABILITY",
+              "passed": false,
+              "observed": 0.0,
+              "threshold": ">= 0.60 & nbr_min > 0",
+              "detail": "Ensures parameter robustness over neighbor grid rather than isolated spike."
+            },
+            {
+              "gate_name": "COST_STRESS_30BPS_SURVIVAL",
+              "passed": false,
+              "observed": -0.3063,
+              "threshold": ">= 0.35 Excess Sharpe @ 30 bps",
+              "detail": "Survivability under triple slippage stress + squared-root impact."
+            }
+          ],
+          "all_gates_passed": false
+        },
+        {
+          "hypothesis": {
+            "hypothesis_id": "multi_asset_rotation_trial_4",
+            "trial_idx": 4,
+            "family": "vol_breakout_collar",
+            "universe": [
+              "SPY",
+              "QQQ",
+              "IWM",
+              "XLK",
+              "XLF",
+              "XLE"
+            ],
+            "defense_symbol": "GLD",
+            "fast_window": 35,
+            "slow_window": 180,
+            "vol_lookback": 21,
+            "vol_target": 0.125,
+            "max_gross_weight": 1.0,
+            "drawdown_brake_pct": 11.4,
+            "cooldown_days": 11,
+            "rebalance_buffer": 0.08,
+            "rsi_window": 14,
+            "rsi_entry_max": 72.0,
+            "defense_allocation_cap": 0.3,
+            "top_k_assets": 3,
+            "rationale": "Refinement #4 addressing ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'PARAMETER_PLATEAU_STABILITY', 'COST_STRESS_30BPS_SURVIVAL']: family->vol_breakout_collar, windows->(35,180), buffer->0.08"
+          },
+          "in_sample": {
+            "split_name": "in_sample",
+            "start_date": "2018-01-02",
+            "end_date": "2021-12-31",
+            "trading_days": 1008,
+            "total_return_pct": 32.035,
+            "cagr_pct": 7.195,
+            "excess_sharpe": 0.7026,
+            "sortino": 0.9118,
+            "calmar": 0.6793,
+            "max_drawdown_pct": 10.591,
+            "ann_vol_pct": 8.916,
+            "avg_risky_exposure_pct": 50.27,
+            "avg_defense_exposure_pct": 10.25,
+            "annual_turnover": 10.782,
+            "total_cost_bps": 435.0
+          },
+          "validation": {
+            "split_name": "purged_validation",
+            "start_date": "2022-01-14",
+            "end_date": "2023-12-29",
+            "trading_days": 492,
+            "total_return_pct": 12.189,
+            "cagr_pct": 6.068,
+            "excess_sharpe": 0.2968,
+            "sortino": 0.4083,
+            "calmar": 0.7344,
+            "max_drawdown_pct": 8.262,
+            "ann_vol_pct": 9.222,
+            "avg_risky_exposure_pct": 40.39,
+            "avg_defense_exposure_pct": 12.64,
+            "annual_turnover": 11.306,
+            "total_cost_bps": 222.61
+          },
+          "val_cost_stress_30bps": {
+            "split_name": "purged_val_30bps_stress",
+            "start_date": "2022-01-14",
+            "end_date": "2023-12-29",
+            "trading_days": 492,
+            "total_return_pct": 6.215,
+            "cagr_pct": 3.136,
+            "excess_sharpe": -0.0081,
+            "sortino": -0.011,
+            "calmar": 0.3108,
+            "max_drawdown_pct": 10.09,
+            "ann_vol_pct": 9.141,
+            "avg_risky_exposure_pct": 38.81,
+            "avg_defense_exposure_pct": 12.93,
+            "annual_turnover": 11.045,
+            "total_cost_bps": 650.39
+          },
+          "is_to_val_sharpe_ratio": 0.4224,
+          "deflated_sharpe_ratio": 0.5188,
+          "probabilistic_sharpe_ratio": 0.6601,
+          "plateau_min_sharpe": 0.1987,
+          "plateau_retention": 1.177,
+          "n_trials_cumulative": 4,
+          "gates": [
+            {
+              "gate_name": "VAL_MAX_DRAWDOWN",
+              "passed": true,
+              "observed": 8.262,
+              "threshold": "<= 12.00%",
+              "detail": "Purged validation (2022-2023 bear/recovery) max drawdown budget."
+            },
+            {
+              "gate_name": "IS_TO_VAL_SHARPE_RETENTION",
+              "passed": false,
+              "observed": 0.4224,
+              "threshold": ">= 0.50",
+              "detail": "Prevents in-sample curve-fitting collapse across regime shift."
+            },
+            {
+              "gate_name": "DEFLATED_SHARPE_RATIO",
+              "passed": false,
+              "observed": 0.5188,
+              "threshold": ">= 0.70 (N=4 trials)",
+              "detail": "Bailey-Lopez de Prado DSR correcting for loop search multiplicity."
+            },
+            {
+              "gate_name": "PARAMETER_PLATEAU_STABILITY",
+              "passed": true,
+              "observed": 1.177,
+              "threshold": ">= 0.60 & nbr_min > 0",
+              "detail": "Ensures parameter robustness over neighbor grid rather than isolated spike."
+            },
+            {
+              "gate_name": "COST_STRESS_30BPS_SURVIVAL",
+              "passed": false,
+              "observed": -0.0081,
+              "threshold": ">= 0.35 Excess Sharpe @ 30 bps",
+              "detail": "Survivability under triple slippage stress + squared-root impact."
+            }
+          ],
+          "all_gates_passed": false
+        },
+        {
+          "hypothesis": {
+            "hypothesis_id": "multi_asset_rotation_trial_5",
+            "trial_idx": 5,
+            "family": "vol_breakout_collar",
+            "universe": [
+              "SPY",
+              "QQQ",
+              "IWM",
+              "XLK",
+              "XLF",
+              "XLE"
+            ],
+            "defense_symbol": "GLD",
+            "fast_window": 40,
+            "slow_window": 180,
+            "vol_lookback": 21,
+            "vol_target": 0.125,
+            "max_gross_weight": 1.0,
+            "drawdown_brake_pct": 11.4,
+            "cooldown_days": 13,
+            "rebalance_buffer": 0.08,
+            "rsi_window": 14,
+            "rsi_entry_max": 72.0,
+            "defense_allocation_cap": 0.3,
+            "top_k_assets": 3,
+            "rationale": "Refinement #5 addressing ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'COST_STRESS_30BPS_SURVIVAL']: windows->(40,180), buffer->0.08"
+          },
+          "in_sample": {
+            "split_name": "in_sample",
+            "start_date": "2018-01-02",
+            "end_date": "2021-12-31",
+            "trading_days": 1008,
+            "total_return_pct": 24.808,
+            "cagr_pct": 5.696,
+            "excess_sharpe": 0.5522,
+            "sortino": 0.7054,
+            "calmar": 0.5683,
+            "max_drawdown_pct": 10.023,
+            "ann_vol_pct": 8.773,
+            "avg_risky_exposure_pct": 47.8,
+            "avg_defense_exposure_pct": 10.79,
+            "annual_turnover": 10.521,
+            "total_cost_bps": 424.25
+          },
+          "validation": {
+            "split_name": "purged_validation",
+            "start_date": "2022-01-14",
+            "end_date": "2023-12-29",
+            "trading_days": 492,
+            "total_return_pct": 12.736,
+            "cagr_pct": 6.332,
+            "excess_sharpe": 0.3244,
+            "sortino": 0.4479,
+            "calmar": 0.7173,
+            "max_drawdown_pct": 8.828,
+            "ann_vol_pct": 9.202,
+            "avg_risky_exposure_pct": 40.48,
+            "avg_defense_exposure_pct": 12.78,
+            "annual_turnover": 10.608,
+            "total_cost_bps": 208.72
+          },
+          "val_cost_stress_30bps": {
+            "split_name": "purged_val_30bps_stress",
+            "start_date": "2022-01-14",
+            "end_date": "2023-12-29",
+            "trading_days": 492,
+            "total_return_pct": 8.259,
+            "cagr_pct": 4.148,
+            "excess_sharpe": 0.0988,
+            "sortino": 0.134,
+            "calmar": 0.4104,
+            "max_drawdown_pct": 10.108,
+            "ann_vol_pct": 9.037,
+            "avg_risky_exposure_pct": 38.99,
+            "avg_defense_exposure_pct": 12.93,
+            "annual_turnover": 10.035,
+            "total_cost_bps": 590.7
+          },
+          "is_to_val_sharpe_ratio": 0.5875,
+          "deflated_sharpe_ratio": 0.5146,
+          "probabilistic_sharpe_ratio": 0.674,
+          "plateau_min_sharpe": 0.2718,
+          "plateau_retention": 0.9942,
+          "n_trials_cumulative": 5,
+          "gates": [
+            {
+              "gate_name": "VAL_MAX_DRAWDOWN",
+              "passed": true,
+              "observed": 8.828,
+              "threshold": "<= 12.00%",
+              "detail": "Purged validation (2022-2023 bear/recovery) max drawdown budget."
+            },
+            {
+              "gate_name": "IS_TO_VAL_SHARPE_RETENTION",
+              "passed": true,
+              "observed": 0.5875,
+              "threshold": ">= 0.50",
+              "detail": "Prevents in-sample curve-fitting collapse across regime shift."
+            },
+            {
+              "gate_name": "DEFLATED_SHARPE_RATIO",
+              "passed": false,
+              "observed": 0.5146,
+              "threshold": ">= 0.70 (N=5 trials)",
+              "detail": "Bailey-Lopez de Prado DSR correcting for loop search multiplicity."
+            },
+            {
+              "gate_name": "PARAMETER_PLATEAU_STABILITY",
+              "passed": true,
+              "observed": 0.9942,
+              "threshold": ">= 0.60 & nbr_min > 0",
+              "detail": "Ensures parameter robustness over neighbor grid rather than isolated spike."
+            },
+            {
+              "gate_name": "COST_STRESS_30BPS_SURVIVAL",
+              "passed": false,
+              "observed": 0.0988,
+              "threshold": ">= 0.35 Excess Sharpe @ 30 bps",
+              "detail": "Survivability under triple slippage stress + squared-root impact."
+            }
+          ],
+          "all_gates_passed": false
+        }
+      ],
+      "risk_decisions": [
+        {
+          "trial_idx": 1,
+          "status": "REJECTED",
+          "failing_gates": [
+            "IS_TO_VAL_SHARPE_RETENTION",
+            "DEFLATED_SHARPE_RATIO",
+            "COST_STRESS_30BPS_SURVIVAL"
+          ],
+          "refinement_directives": [
+            "LENGTHEN_TREND_WINDOWS_OR_SWITCH_FAMILY",
+            "INCREASE_REBALANCE_BUFFER_REDUCE_CHURN",
+            "SHIFT_TO_PARSIMONIOUS_LOW_TURNOVER_DEFENSE",
+            "SWITCH_DEFENSE_DURATION_TO_TBILLS"
+          ],
+          "decision_rationale": "REJECTED trial #1 (dual_momentum_rotation): failed ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'COST_STRESS_30BPS_SURVIVAL']. Val Sharpe=0.166, Val MaxDD=11.55%, DSR=0.592."
+        },
+        {
+          "trial_idx": 2,
+          "status": "REJECTED",
+          "failing_gates": [
+            "IS_TO_VAL_SHARPE_RETENTION",
+            "DEFLATED_SHARPE_RATIO",
+            "COST_STRESS_30BPS_SURVIVAL"
+          ],
+          "refinement_directives": [
+            "LENGTHEN_TREND_WINDOWS_OR_SWITCH_FAMILY",
+            "INCREASE_REBALANCE_BUFFER_REDUCE_CHURN",
+            "SHIFT_TO_PARSIMONIOUS_LOW_TURNOVER_DEFENSE"
+          ],
+          "decision_rationale": "REJECTED trial #2 (dual_momentum_rotation): failed ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'COST_STRESS_30BPS_SURVIVAL']. Val Sharpe=0.335, Val MaxDD=10.75%, DSR=0.612."
+        },
+        {
+          "trial_idx": 3,
+          "status": "REJECTED",
+          "failing_gates": [
+            "IS_TO_VAL_SHARPE_RETENTION",
+            "DEFLATED_SHARPE_RATIO",
+            "PARAMETER_PLATEAU_STABILITY",
+            "COST_STRESS_30BPS_SURVIVAL"
+          ],
+          "refinement_directives": [
+            "LENGTHEN_TREND_WINDOWS_OR_SWITCH_FAMILY",
+            "INCREASE_REBALANCE_BUFFER_REDUCE_CHURN",
+            "SHIFT_TO_PARSIMONIOUS_LOW_TURNOVER_DEFENSE"
+          ],
+          "decision_rationale": "REJECTED trial #3 (dual_momentum_rotation): failed ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'PARAMETER_PLATEAU_STABILITY', 'COST_STRESS_30BPS_SURVIVAL']. Val Sharpe=-0.102, Val MaxDD=11.81%, DSR=0.330."
+        },
+        {
+          "trial_idx": 4,
+          "status": "REJECTED",
+          "failing_gates": [
+            "IS_TO_VAL_SHARPE_RETENTION",
+            "DEFLATED_SHARPE_RATIO",
+            "COST_STRESS_30BPS_SURVIVAL"
+          ],
+          "refinement_directives": [
+            "LENGTHEN_TREND_WINDOWS_OR_SWITCH_FAMILY",
+            "INCREASE_REBALANCE_BUFFER_REDUCE_CHURN",
+            "SHIFT_TO_PARSIMONIOUS_LOW_TURNOVER_DEFENSE"
+          ],
+          "decision_rationale": "REJECTED trial #4 (vol_breakout_collar): failed ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'COST_STRESS_30BPS_SURVIVAL']. Val Sharpe=0.297, Val MaxDD=8.26%, DSR=0.519."
+        },
+        {
+          "trial_idx": 5,
+          "status": "REJECTED",
+          "failing_gates": [
+            "DEFLATED_SHARPE_RATIO",
+            "COST_STRESS_30BPS_SURVIVAL"
+          ],
+          "refinement_directives": [
+            "INCREASE_REBALANCE_BUFFER_REDUCE_CHURN",
+            "SHIFT_TO_PARSIMONIOUS_LOW_TURNOVER_DEFENSE"
+          ],
+          "decision_rationale": "REJECTED trial #5 (vol_breakout_collar): failed ['DEFLATED_SHARPE_RATIO', 'COST_STRESS_30BPS_SURVIVAL']. Val Sharpe=0.324, Val MaxDD=8.83%, DSR=0.515."
+        }
+      ],
+      "final_status": "FALLBACK_SAFE_DEFENSIVE",
+      "approved_hypothesis": {
+        "hypothesis_id": "multi_asset_rotation_fallback_defensive",
+        "trial_idx": 4,
+        "family": "vol_breakout_collar",
+        "universe": [
+          "SPY",
+          "QQQ",
+          "IWM",
+          "XLK",
+          "XLF",
+          "XLE"
+        ],
+        "defense_symbol": "GLD",
+        "fast_window": 35,
+        "slow_window": 180,
+        "vol_lookback": 21,
+        "vol_target": 0.075,
+        "max_gross_weight": 1.0,
+        "drawdown_brake_pct": 7.5,
+        "cooldown_days": 11,
+        "rebalance_buffer": 0.08,
+        "rsi_window": 14,
+        "rsi_entry_max": 72.0,
+        "defense_allocation_cap": 0.3,
+        "top_k_assets": 3,
+        "rationale": "Refinement #4 addressing ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'PARAMETER_PLATEAU_STABILITY', 'COST_STRESS_30BPS_SURVIVAL']: family->vol_breakout_collar, windows->(35,180), buffer->0.08"
+      },
+      "oos_vault_report": {
+        "oos_start": "2024-01-16",
+        "oos_end": "2026-10-30",
+        "trading_days": 702,
+        "guarded_policy_metrics": {
+          "split_name": "oos_vault_10bps",
+          "start_date": "2024-01-16",
+          "end_date": "2026-10-30",
+          "trading_days": 702,
+          "total_return_pct": 38.647,
+          "cagr_pct": 12.446,
+          "excess_sharpe": 0.8948,
+          "sortino": 1.1762,
+          "calmar": 1.524,
+          "max_drawdown_pct": 8.167,
+          "ann_vol_pct": 8.789,
+          "avg_risky_exposure_pct": 38.35,
+          "avg_defense_exposure_pct": 23.34,
+          "annual_turnover": 6.034,
+          "total_cost_bps": 169.13
+        },
+        "buy_and_hold_metrics": {
+          "split_name": "oos_buy_and_hold",
+          "start_date": "2024-01-16",
+          "end_date": "2026-10-30",
+          "trading_days": 702,
+          "total_return_pct": 72.252,
+          "cagr_pct": 21.556,
+          "excess_sharpe": 1.0207,
+          "sortino": 1.4651,
+          "calmar": 1.0632,
+          "max_drawdown_pct": 20.274,
+          "ann_vol_pct": 16.252,
+          "avg_risky_exposure_pct": 100.0,
+          "avg_defense_exposure_pct": 0.0,
+          "annual_turnover": 0.0,
+          "total_cost_bps": 0.0
+        },
+        "naive_overfit_metrics": {
+          "split_name": "oos_naive_overfit_loop",
+          "start_date": "2024-01-16",
+          "end_date": "2026-10-30",
+          "trading_days": 702,
+          "total_return_pct": 25.918,
+          "cagr_pct": 8.625,
+          "excess_sharpe": 0.3977,
+          "sortino": 0.5266,
+          "calmar": 0.5359,
+          "max_drawdown_pct": 16.093,
+          "ann_vol_pct": 11.885,
+          "avg_risky_exposure_pct": 72.31,
+          "avg_defense_exposure_pct": 9.87,
+          "annual_turnover": 25.407,
+          "total_cost_bps": 714.35
+        },
+        "naive_overfit_hypothesis_id": "naive_is_reactive_fast",
+        "cost_sweep": {
+          "0_bps": {
+            "split_name": "oos_vault_0bps",
+            "start_date": "2024-01-16",
+            "end_date": "2026-10-30",
+            "trading_days": 702,
+            "total_return_pct": 41.616,
+            "cagr_pct": 13.304,
+            "excess_sharpe": 0.9815,
+            "sortino": 1.2947,
+            "calmar": 1.6429,
+            "max_drawdown_pct": 8.098,
+            "ann_vol_pct": 8.788,
+            "avg_risky_exposure_pct": 38.44,
+            "avg_defense_exposure_pct": 23.34,
+            "annual_turnover": 6.051,
+            "total_cost_bps": 1.04
+          },
+          "5_bps": {
+            "split_name": "oos_vault_5bps",
+            "start_date": "2024-01-16",
+            "end_date": "2026-10-30",
+            "trading_days": 702,
+            "total_return_pct": 39.976,
+            "cagr_pct": 12.831,
+            "excess_sharpe": 0.9324,
+            "sortino": 1.2282,
+            "calmar": 1.5829,
+            "max_drawdown_pct": 8.106,
+            "ann_vol_pct": 8.803,
+            "avg_risky_exposure_pct": 38.58,
+            "avg_defense_exposure_pct": 23.34,
+            "annual_turnover": 6.045,
+            "total_cost_bps": 85.26
+          },
+          "10_bps": {
+            "split_name": "oos_vault_10bps",
+            "start_date": "2024-01-16",
+            "end_date": "2026-10-30",
+            "trading_days": 702,
+            "total_return_pct": 38.647,
+            "cagr_pct": 12.446,
+            "excess_sharpe": 0.8948,
+            "sortino": 1.1762,
+            "calmar": 1.524,
+            "max_drawdown_pct": 8.167,
+            "ann_vol_pct": 8.789,
+            "avg_risky_exposure_pct": 38.35,
+            "avg_defense_exposure_pct": 23.34,
+            "annual_turnover": 6.034,
+            "total_cost_bps": 169.13
+          },
+          "15_bps": {
+            "split_name": "oos_vault_15bps",
+            "start_date": "2024-01-16",
+            "end_date": "2026-10-30",
+            "trading_days": 702,
+            "total_return_pct": 37.733,
+            "cagr_pct": 12.179,
+            "excess_sharpe": 0.8674,
+            "sortino": 1.142,
+            "calmar": 1.4803,
+            "max_drawdown_pct": 8.227,
+            "ann_vol_pct": 8.793,
+            "avg_risky_exposure_pct": 38.39,
+            "avg_defense_exposure_pct": 23.34,
+            "annual_turnover": 6.108,
+            "total_cost_bps": 256.29
+          },
+          "30_bps": {
+            "split_name": "oos_vault_30bps",
+            "start_date": "2024-01-16",
+            "end_date": "2026-10-30",
+            "trading_days": 702,
+            "total_return_pct": 32.838,
+            "cagr_pct": 10.731,
+            "excess_sharpe": 0.7192,
+            "sortino": 0.9402,
+            "calmar": 1.2762,
+            "max_drawdown_pct": 8.408,
+            "ann_vol_pct": 8.798,
+            "avg_risky_exposure_pct": 38.0,
+            "avg_defense_exposure_pct": 23.34,
+            "annual_turnover": 6.135,
+            "total_cost_bps": 513.75
+          }
+        },
+        "sub_regimes": [
+          {
+            "regime_label": "2024_Expansion",
+            "start_date": "2024-01-16",
+            "end_date": "2024-12-31",
+            "trading_days": 243,
+            "strategy_return_pct": 14.345,
+            "strategy_sharpe": 1.1285,
+            "strategy_max_dd_pct": 5.786,
+            "benchmark_return_pct": 21.351,
+            "benchmark_sharpe": 1.1505,
+            "benchmark_max_dd_pct": 9.713
+          },
+          {
+            "regime_label": "2025_2026_Vol_Regime",
+            "start_date": "2025-01-02",
+            "end_date": "2026-10-30",
+            "trading_days": 459,
+            "strategy_return_pct": 21.253,
+            "strategy_sharpe": 0.783,
+            "strategy_max_dd_pct": 8.167,
+            "benchmark_return_pct": 41.945,
+            "benchmark_sharpe": 0.9713,
+            "benchmark_max_dd_pct": 20.274
+          }
+        ],
+        "max_dd_reduction_vs_bh_pct": 59.72,
+        "sharpe_delta_vs_naive": 0.4971
+      },
+      "trace_log": [
+        {
+          "timestamp_utc": "2026-12-16T08:51:17.977908+00:00",
+          "stage": "PARALLEL_RECONNAISSANCE",
+          "agent_name": "ParallelQuantTeam",
+          "trial_idx": 0,
+          "status": "COMPLETED",
+          "summary": "Regime=CALM, Vol21=9.258%, RF=5.18%",
+          "payload_sha256": "ec3db49b32dfd8e7"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:17.977908+00:00",
+          "stage": "STRATEGIST_PRIOR",
+          "agent_name": "StrategistAgent",
+          "trial_idx": 1,
+          "status": "PROPOSED",
+          "summary": "Proposed dual_momentum_rotation (multi_asset_rotation_trial_1, vol_target=0.125)",
+          "payload_sha256": "031f580d3d3f1c7b"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:18.481818+00:00",
+          "stage": "BACKTEST_EVALUATION",
+          "agent_name": "A2ABacktester",
+          "trial_idx": 1,
+          "status": "EVALUATED",
+          "summary": "IS Sharpe=0.722, Val Sharpe=0.166, Val DD=11.55%, DSR=0.592",
+          "payload_sha256": "31172edf431e9a58"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:18.481818+00:00",
+          "stage": "ADVERSARIAL_RISK_GATE",
+          "agent_name": "RiskGovernorAgent",
+          "trial_idx": 1,
+          "status": "REJECTED",
+          "summary": "REJECTED trial #1 (dual_momentum_rotation): failed ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'COST_STRESS_30BPS_SURVIVAL']. Val Sharpe=0.166, Val MaxDD=11.55%, DSR=0.592.",
+          "payload_sha256": "ee3247a0403cc92b"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:18.481818+00:00",
+          "stage": "TRUST_REGION_REFINEMENT",
+          "agent_name": "StrategyDevAgent",
+          "trial_idx": 2,
+          "status": "REFINED",
+          "summary": "Refinement #2 addressing ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'COST_STRESS_30BPS_SURVIVAL']: windows->(25,120), buffer->0.065, defense->GLD (stock-bond corr > 0.15)",
+          "payload_sha256": "a0577f10cf2f240c"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:18.987886+00:00",
+          "stage": "BACKTEST_EVALUATION",
+          "agent_name": "A2ABacktester",
+          "trial_idx": 2,
+          "status": "EVALUATED",
+          "summary": "IS Sharpe=0.895, Val Sharpe=0.335, Val DD=10.75%, DSR=0.612",
+          "payload_sha256": "6bfa6ef270483a95"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:18.987886+00:00",
+          "stage": "ADVERSARIAL_RISK_GATE",
+          "agent_name": "RiskGovernorAgent",
+          "trial_idx": 2,
+          "status": "REJECTED",
+          "summary": "REJECTED trial #2 (dual_momentum_rotation): failed ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'COST_STRESS_30BPS_SURVIVAL']. Val Sharpe=0.335, Val MaxDD=10.75%, DSR=0.612.",
+          "payload_sha256": "06535984dea6f899"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:18.989941+00:00",
+          "stage": "TRUST_REGION_REFINEMENT",
+          "agent_name": "StrategyDevAgent",
+          "trial_idx": 3,
+          "status": "REFINED",
+          "summary": "Refinement #3 addressing ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'COST_STRESS_30BPS_SURVIVAL']: windows->(30,150), buffer->0.08",
+          "payload_sha256": "7d60be082322fa3d"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:19.454118+00:00",
+          "stage": "BACKTEST_EVALUATION",
+          "agent_name": "A2ABacktester",
+          "trial_idx": 3,
+          "status": "EVALUATED",
+          "summary": "IS Sharpe=0.793, Val Sharpe=-0.102, Val DD=11.81%, DSR=0.330",
+          "payload_sha256": "43af743bdd0a0a3e"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:19.454118+00:00",
+          "stage": "ADVERSARIAL_RISK_GATE",
+          "agent_name": "RiskGovernorAgent",
+          "trial_idx": 3,
+          "status": "REJECTED",
+          "summary": "REJECTED trial #3 (dual_momentum_rotation): failed ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'PARAMETER_PLATEAU_STABILITY', 'COST_STRESS_30BPS_SURVIVAL']. Val Sharpe=-0.102, Val MaxDD=11.81%, DSR=0.330.",
+          "payload_sha256": "6d7222edd0faa6df"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:19.454118+00:00",
+          "stage": "TRUST_REGION_REFINEMENT",
+          "agent_name": "StrategyDevAgent",
+          "trial_idx": 4,
+          "status": "REFINED",
+          "summary": "Refinement #4 addressing ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'PARAMETER_PLATEAU_STABILITY', 'COST_STRESS_30BPS_SURVIVAL']: family->vol_breakout_collar, windows->(35,180), buffer->0.08",
+          "payload_sha256": "0ff827e78fbf7c51"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:19.932334+00:00",
+          "stage": "BACKTEST_EVALUATION",
+          "agent_name": "A2ABacktester",
+          "trial_idx": 4,
+          "status": "EVALUATED",
+          "summary": "IS Sharpe=0.703, Val Sharpe=0.297, Val DD=8.26%, DSR=0.519",
+          "payload_sha256": "507508b7bbf111c9"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:19.932334+00:00",
+          "stage": "ADVERSARIAL_RISK_GATE",
+          "agent_name": "RiskGovernorAgent",
+          "trial_idx": 4,
+          "status": "REJECTED",
+          "summary": "REJECTED trial #4 (vol_breakout_collar): failed ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'COST_STRESS_30BPS_SURVIVAL']. Val Sharpe=0.297, Val MaxDD=8.26%, DSR=0.519.",
+          "payload_sha256": "dd4996bb4b42f865"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:19.932334+00:00",
+          "stage": "TRUST_REGION_REFINEMENT",
+          "agent_name": "StrategyDevAgent",
+          "trial_idx": 5,
+          "status": "REFINED",
+          "summary": "Refinement #5 addressing ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'COST_STRESS_30BPS_SURVIVAL']: windows->(40,180), buffer->0.08",
+          "payload_sha256": "d5ddaaeafa68c668"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:20.361649+00:00",
+          "stage": "BACKTEST_EVALUATION",
+          "agent_name": "A2ABacktester",
+          "trial_idx": 5,
+          "status": "EVALUATED",
+          "summary": "IS Sharpe=0.552, Val Sharpe=0.324, Val DD=8.83%, DSR=0.515",
+          "payload_sha256": "3bea7b1d6b02a10d"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:20.361649+00:00",
+          "stage": "ADVERSARIAL_RISK_GATE",
+          "agent_name": "RiskGovernorAgent",
+          "trial_idx": 5,
+          "status": "REJECTED",
+          "summary": "REJECTED trial #5 (vol_breakout_collar): failed ['DEFLATED_SHARPE_RATIO', 'COST_STRESS_30BPS_SURVIVAL']. Val Sharpe=0.324, Val MaxDD=8.83%, DSR=0.515.",
+          "payload_sha256": "e34251fb330224a1"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:21.091838+00:00",
+          "stage": "OOS_VAULT_UNSEAL",
+          "agent_name": "OOSVaultEvaluator",
+          "trial_idx": 4,
+          "status": "VERIFIED",
+          "summary": "Locked OOS (2024-01-16..2026-10-30): Guarded Sharpe=0.895 vs Naive Loop=0.398, MaxDD=8.17% (-59.7% vs B&H)",
+          "payload_sha256": "46c52ab0f7e6b80f"
+        }
+      ]
+    },
+    {
+      "mandate": {
+        "mandate_id": "megacap_alpha_basket",
+        "mandate_text": "Liquid large-cap equity momentum sleeve (AAPL, MSFT, NVDA, SPY) guarded by DSR and GLD defense.",
+        "universe": [
+          "AAPL",
+          "MSFT",
+          "NVDA",
+          "SPY"
+        ],
+        "defense_symbol": "GLD",
+        "as_of_research": "2023-12-29",
+        "max_val_drawdown_pct": 14.0,
+        "target_vol": 0.11,
+        "min_val_to_is_sharpe_ratio": 0.5,
+        "min_deflated_sharpe": 0.7,
+        "min_plateau_retention": 0.6,
+        "min_cost_stress_sharpe": 0.35,
+        "fee_bps": 10.0,
+        "impact_coeff": 0.1,
+        "max_trials": 5,
+        "splits": {
+          "in_sample_end": "2021-12-31",
+          "purge_days": 10,
+          "val_end": "2023-12-31"
+        }
+      },
+      "regime_telemetry": {
+        "as_of": "2023-12-29",
+        "anchor_symbol": "SPY",
+        "regime_state": "CALM",
+        "rf_annual_pct": 5.18,
+        "realized_vol_21d_pct": 9.258,
+        "realized_vol_63d_pct": 12.089,
+        "vol_ratio_21_63": 0.766,
+        "trailing_drawdown_pct": 0.289,
+        "equity_bond_corr_63d": -0.0138
+      },
+      "factor_snapshots": [
+        {
+          "symbol": "AAPL",
+          "as_of": "2023-12-29",
+          "last_adj_close": 190.067,
+          "mom_21d_pct": 1.67,
+          "mom_63d_pct": 12.6,
+          "mom_126d_pct": -0.48,
+          "rsi_14": 51.12,
+          "macd_hist_pct": -0.4536,
+          "ewma_vol_ann_pct": 12.27,
+          "garman_klass_vol_pct": 12.3,
+          "trend_above_sma200": true
+        },
+        {
+          "symbol": "MSFT",
+          "as_of": "2023-12-29",
+          "last_adj_close": 367.47,
+          "mom_21d_pct": -0.74,
+          "mom_63d_pct": 19.34,
+          "mom_126d_pct": 10.88,
+          "rsi_14": 57.95,
+          "macd_hist_pct": -0.1336,
+          "ewma_vol_ann_pct": 13.66,
+          "garman_klass_vol_pct": 12.47,
+          "trend_above_sma200": true
+        },
+        {
+          "symbol": "NVDA",
+          "as_of": "2023-12-29",
+          "last_adj_close": 49.3,
+          "mom_21d_pct": 2.88,
+          "mom_63d_pct": 13.86,
+          "mom_126d_pct": 17.09,
+          "rsi_14": 58.31,
+          "macd_hist_pct": 0.126,
+          "ewma_vol_ann_pct": 25.03,
+          "garman_klass_vol_pct": 22.75,
+          "trend_above_sma200": true
+        },
+        {
+          "symbol": "SPY",
+          "as_of": "2023-12-29",
+          "last_adj_close": 460.248,
+          "mom_21d_pct": 4.98,
+          "mom_63d_pct": 11.64,
+          "mom_126d_pct": 8.04,
+          "rsi_14": 70.54,
+          "macd_hist_pct": -0.0074,
+          "ewma_vol_ann_pct": 9.5,
+          "garman_klass_vol_pct": 7.15,
+          "trend_above_sma200": true
+        }
+      ],
+      "cost_estimate": {
+        "as_of": "2023-12-29",
+        "per_symbol_avg_dollar_vol_m": {
+          "AAPL": 9631.73,
+          "MSFT": 8994.61,
+          "NVDA": 19470.16,
+          "SPY": 34994.02
+        },
+        "estimated_one_way_fee_bps": 10.0,
+        "estimated_slippage_stress_bps": 15.0,
+        "recommended_rebalance_buffer": 0.03
+      },
+      "trial_history": [
+        {
+          "hypothesis": {
+            "hypothesis_id": "megacap_alpha_basket_trial_1",
+            "trial_idx": 1,
+            "family": "dual_momentum_rotation",
+            "universe": [
+              "AAPL",
+              "MSFT",
+              "NVDA",
+              "SPY"
+            ],
+            "defense_symbol": "GLD",
+            "fast_window": 20,
+            "slow_window": 90,
+            "vol_lookback": 21,
+            "vol_target": 0.138,
+            "max_gross_weight": 1.0,
+            "drawdown_brake_pct": 13.3,
+            "cooldown_days": 5,
+            "rebalance_buffer": 0.05,
+            "rsi_window": 14,
+            "rsi_entry_max": 72.0,
+            "defense_allocation_cap": 0.3,
+            "top_k_assets": 2,
+            "rationale": "Multi-asset universe (4 assets) under CALM regime: start with cross-sectional dual-momentum rotation into top-k positive trend assets + ^IRX/GLD buffer."
+          },
+          "in_sample": {
+            "split_name": "in_sample",
+            "start_date": "2018-01-02",
+            "end_date": "2021-12-31",
+            "trading_days": 1008,
+            "total_return_pct": 116.443,
+            "cagr_pct": 21.293,
+            "excess_sharpe": 1.4998,
+            "sortino": 2.1407,
+            "calmar": 2.016,
+            "max_drawdown_pct": 10.562,
+            "ann_vol_pct": 12.69,
+            "avg_risky_exposure_pct": 46.63,
+            "avg_defense_exposure_pct": 12.3,
+            "annual_turnover": 11.921,
+            "total_cost_bps": 482.57
+          },
+          "validation": {
+            "split_name": "purged_validation",
+            "start_date": "2022-01-14",
+            "end_date": "2023-12-29",
+            "trading_days": 492,
+            "total_return_pct": 18.054,
+            "cagr_pct": 8.873,
+            "excess_sharpe": 0.5377,
+            "sortino": 0.878,
+            "calmar": 0.9433,
+            "max_drawdown_pct": 9.406,
+            "ann_vol_pct": 10.099,
+            "avg_risky_exposure_pct": 25.75,
+            "avg_defense_exposure_pct": 15.45,
+            "annual_turnover": 11.793,
+            "total_cost_bps": 233.1
+          },
+          "val_cost_stress_30bps": {
+            "split_name": "purged_val_30bps_stress",
+            "start_date": "2022-01-14",
+            "end_date": "2023-12-29",
+            "trading_days": 492,
+            "total_return_pct": 13.268,
+            "cagr_pct": 6.589,
+            "excess_sharpe": 0.3327,
+            "sortino": 0.5393,
+            "calmar": 0.6571,
+            "max_drawdown_pct": 10.028,
+            "ann_vol_pct": 9.88,
+            "avg_risky_exposure_pct": 24.53,
+            "avg_defense_exposure_pct": 15.76,
+            "annual_turnover": 11.453,
+            "total_cost_bps": 676.28
+          },
+          "is_to_val_sharpe_ratio": 0.3585,
+          "deflated_sharpe_ratio": 0.7801,
+          "probabilistic_sharpe_ratio": 0.7801,
+          "plateau_min_sharpe": 0.0857,
+          "plateau_retention": 0.675,
+          "n_trials_cumulative": 1,
+          "gates": [
+            {
+              "gate_name": "VAL_MAX_DRAWDOWN",
+              "passed": true,
+              "observed": 9.406,
+              "threshold": "<= 14.00%",
+              "detail": "Purged validation (2022-2023 bear/recovery) max drawdown budget."
+            },
+            {
+              "gate_name": "IS_TO_VAL_SHARPE_RETENTION",
+              "passed": false,
+              "observed": 0.3585,
+              "threshold": ">= 0.50",
+              "detail": "Prevents in-sample curve-fitting collapse across regime shift."
+            },
+            {
+              "gate_name": "DEFLATED_SHARPE_RATIO",
+              "passed": true,
+              "observed": 0.7801,
+              "threshold": ">= 0.70 (N=1 trials)",
+              "detail": "Bailey-Lopez de Prado DSR correcting for loop search multiplicity."
+            },
+            {
+              "gate_name": "PARAMETER_PLATEAU_STABILITY",
+              "passed": true,
+              "observed": 0.675,
+              "threshold": ">= 0.60 & nbr_min > 0",
+              "detail": "Ensures parameter robustness over neighbor grid rather than isolated spike."
+            },
+            {
+              "gate_name": "COST_STRESS_30BPS_SURVIVAL",
+              "passed": false,
+              "observed": 0.3327,
+              "threshold": ">= 0.35 Excess Sharpe @ 30 bps",
+              "detail": "Survivability under triple slippage stress + squared-root impact."
+            }
+          ],
+          "all_gates_passed": false
+        },
+        {
+          "hypothesis": {
+            "hypothesis_id": "megacap_alpha_basket_trial_2",
+            "trial_idx": 2,
+            "family": "dual_momentum_rotation",
+            "universe": [
+              "AAPL",
+              "MSFT",
+              "NVDA",
+              "SPY"
+            ],
+            "defense_symbol": "GLD",
+            "fast_window": 25,
+            "slow_window": 120,
+            "vol_lookback": 21,
+            "vol_target": 0.138,
+            "max_gross_weight": 1.0,
+            "drawdown_brake_pct": 13.3,
+            "cooldown_days": 7,
+            "rebalance_buffer": 0.065,
+            "rsi_window": 14,
+            "rsi_entry_max": 72.0,
+            "defense_allocation_cap": 0.3,
+            "top_k_assets": 2,
+            "rationale": "Refinement #2 addressing ['IS_TO_VAL_SHARPE_RETENTION', 'COST_STRESS_30BPS_SURVIVAL']: windows->(25,120), buffer->0.065"
+          },
+          "in_sample": {
+            "split_name": "in_sample",
+            "start_date": "2018-01-02",
+            "end_date": "2021-12-31",
+            "trading_days": 1008,
+            "total_return_pct": 121.923,
+            "cagr_pct": 22.054,
+            "excess_sharpe": 1.5769,
+            "sortino": 2.2661,
+            "calmar": 1.8484,
+            "max_drawdown_pct": 11.931,
+            "ann_vol_pct": 12.446,
+            "avg_risky_exposure_pct": 41.61,
+            "avg_defense_exposure_pct": 13.21,
+            "annual_turnover": 8.873,
+            "total_cost_bps": 358.72
+          },
+          "validation": {
+            "split_name": "purged_validation",
+            "start_date": "2022-01-14",
+            "end_date": "2023-12-29",
+            "trading_days": 492,
+            "total_return_pct": 6.255,
+            "cagr_pct": 3.156,
+            "excess_sharpe": 0.0074,
+            "sortino": 0.0115,
+            "calmar": 0.2596,
+            "max_drawdown_pct": 12.156,
+            "ann_vol_pct": 10.541,
+            "avg_risky_exposure_pct": 26.97,
+            "avg_defense_exposure_pct": 15.59,
+            "annual_turnover": 9.884,
+            "total_cost_bps": 195.26
+          },
+          "val_cost_stress_30bps": {
+            "split_name": "purged_val_30bps_stress",
+            "start_date": "2022-01-14",
+            "end_date": "2023-12-29",
+            "trading_days": 492,
+            "total_return_pct": 3.759,
+            "cagr_pct": 1.908,
+            "excess_sharpe": -0.1135,
+            "sortino": -0.1774,
+            "calmar": 0.1583,
+            "max_drawdown_pct": 12.053,
+            "ann_vol_pct": 10.282,
+            "avg_risky_exposure_pct": 25.83,
+            "avg_defense_exposure_pct": 15.74,
+            "annual_turnover": 9.406,
+            "total_cost_bps": 555.22
+          },
+          "is_to_val_sharpe_ratio": 0.0047,
+          "deflated_sharpe_ratio": 0.432,
+          "probabilistic_sharpe_ratio": 0.5041,
+          "plateau_min_sharpe": -0.0427,
+          "plateau_retention": 1.7415,
+          "n_trials_cumulative": 2,
+          "gates": [
+            {
+              "gate_name": "VAL_MAX_DRAWDOWN",
+              "passed": true,
+              "observed": 12.156,
+              "threshold": "<= 14.00%",
+              "detail": "Purged validation (2022-2023 bear/recovery) max drawdown budget."
+            },
+            {
+              "gate_name": "IS_TO_VAL_SHARPE_RETENTION",
+              "passed": false,
+              "observed": 0.0047,
+              "threshold": ">= 0.50",
+              "detail": "Prevents in-sample curve-fitting collapse across regime shift."
+            },
+            {
+              "gate_name": "DEFLATED_SHARPE_RATIO",
+              "passed": false,
+              "observed": 0.432,
+              "threshold": ">= 0.70 (N=2 trials)",
+              "detail": "Bailey-Lopez de Prado DSR correcting for loop search multiplicity."
+            },
+            {
+              "gate_name": "PARAMETER_PLATEAU_STABILITY",
+              "passed": false,
+              "observed": 1.7415,
+              "threshold": ">= 0.60 & nbr_min > 0",
+              "detail": "Ensures parameter robustness over neighbor grid rather than isolated spike."
+            },
+            {
+              "gate_name": "COST_STRESS_30BPS_SURVIVAL",
+              "passed": false,
+              "observed": -0.1135,
+              "threshold": ">= 0.35 Excess Sharpe @ 30 bps",
+              "detail": "Survivability under triple slippage stress + squared-root impact."
+            }
+          ],
+          "all_gates_passed": false
+        },
+        {
+          "hypothesis": {
+            "hypothesis_id": "megacap_alpha_basket_trial_3",
+            "trial_idx": 3,
+            "family": "vol_breakout_collar",
+            "universe": [
+              "AAPL",
+              "MSFT",
+              "NVDA",
+              "SPY"
+            ],
+            "defense_symbol": "GLD",
+            "fast_window": 30,
+            "slow_window": 150,
+            "vol_lookback": 21,
+            "vol_target": 0.138,
+            "max_gross_weight": 1.0,
+            "drawdown_brake_pct": 13.3,
+            "cooldown_days": 9,
+            "rebalance_buffer": 0.08,
+            "rsi_window": 14,
+            "rsi_entry_max": 72.0,
+            "defense_allocation_cap": 0.3,
+            "top_k_assets": 2,
+            "rationale": "Refinement #3 addressing ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'PARAMETER_PLATEAU_STABILITY', 'COST_STRESS_30BPS_SURVIVAL']: family->vol_breakout_collar, windows->(30,150), buffer->0.08"
+          },
+          "in_sample": {
+            "split_name": "in_sample",
+            "start_date": "2018-01-02",
+            "end_date": "2021-12-31",
+            "trading_days": 1008,
+            "total_return_pct": 76.448,
+            "cagr_pct": 15.254,
+            "excess_sharpe": 1.3084,
+            "sortino": 1.7873,
+            "calmar": 1.5325,
+            "max_drawdown_pct": 9.953,
+            "ann_vol_pct": 10.441,
+            "avg_risky_exposure_pct": 50.46,
+            "avg_defense_exposure_pct": 11.19,
+            "annual_turnover": 11.212,
+            "total_cost_bps": 453.46
+          },
+          "validation": {
+            "split_name": "purged_validation",
+            "start_date": "2022-01-14",
+            "end_date": "2023-12-29",
+            "trading_days": 492,
+            "total_return_pct": 18.336,
+            "cagr_pct": 9.006,
+            "excess_sharpe": 0.6784,
+            "sortino": 1.075,
+            "calmar": 1.0958,
+            "max_drawdown_pct": 8.218,
+            "ann_vol_pct": 7.906,
+            "avg_risky_exposure_pct": 28.8,
+            "avg_defense_exposure_pct": 14.9,
+            "annual_turnover": 8.912,
+            "total_cost_bps": 175.98
+          },
+          "val_cost_stress_30bps": {
+            "split_name": "purged_val_30bps_stress",
+            "start_date": "2022-01-14",
+            "end_date": "2023-12-29",
+            "trading_days": 492,
+            "total_return_pct": 15.833,
+            "cagr_pct": 7.819,
+            "excess_sharpe": 0.5426,
+            "sortino": 0.8587,
+            "calmar": 0.9005,
+            "max_drawdown_pct": 8.683,
+            "ann_vol_pct": 7.857,
+            "avg_risky_exposure_pct": 28.54,
+            "avg_defense_exposure_pct": 14.9,
+            "annual_turnover": 8.742,
+            "total_cost_bps": 515.88
+          },
+          "is_to_val_sharpe_ratio": 0.5185,
+          "deflated_sharpe_ratio": 0.7458,
+          "probabilistic_sharpe_ratio": 0.8326,
+          "plateau_min_sharpe": 0.448,
+          "plateau_retention": 0.9814,
+          "n_trials_cumulative": 3,
+          "gates": [
+            {
+              "gate_name": "VAL_MAX_DRAWDOWN",
+              "passed": true,
+              "observed": 8.218,
+              "threshold": "<= 14.00%",
+              "detail": "Purged validation (2022-2023 bear/recovery) max drawdown budget."
+            },
+            {
+              "gate_name": "IS_TO_VAL_SHARPE_RETENTION",
+              "passed": true,
+              "observed": 0.5185,
+              "threshold": ">= 0.50",
+              "detail": "Prevents in-sample curve-fitting collapse across regime shift."
+            },
+            {
+              "gate_name": "DEFLATED_SHARPE_RATIO",
+              "passed": true,
+              "observed": 0.7458,
+              "threshold": ">= 0.70 (N=3 trials)",
+              "detail": "Bailey-Lopez de Prado DSR correcting for loop search multiplicity."
+            },
+            {
+              "gate_name": "PARAMETER_PLATEAU_STABILITY",
+              "passed": true,
+              "observed": 0.9814,
+              "threshold": ">= 0.60 & nbr_min > 0",
+              "detail": "Ensures parameter robustness over neighbor grid rather than isolated spike."
+            },
+            {
+              "gate_name": "COST_STRESS_30BPS_SURVIVAL",
+              "passed": true,
+              "observed": 0.5426,
+              "threshold": ">= 0.35 Excess Sharpe @ 30 bps",
+              "detail": "Survivability under triple slippage stress + squared-root impact."
+            }
+          ],
+          "all_gates_passed": true
+        }
+      ],
+      "risk_decisions": [
+        {
+          "trial_idx": 1,
+          "status": "REJECTED",
+          "failing_gates": [
+            "IS_TO_VAL_SHARPE_RETENTION",
+            "COST_STRESS_30BPS_SURVIVAL"
+          ],
+          "refinement_directives": [
+            "LENGTHEN_TREND_WINDOWS_OR_SWITCH_FAMILY",
+            "INCREASE_REBALANCE_BUFFER_REDUCE_CHURN"
+          ],
+          "decision_rationale": "REJECTED trial #1 (dual_momentum_rotation): failed ['IS_TO_VAL_SHARPE_RETENTION', 'COST_STRESS_30BPS_SURVIVAL']. Val Sharpe=0.538, Val MaxDD=9.41%, DSR=0.780."
+        },
+        {
+          "trial_idx": 2,
+          "status": "REJECTED",
+          "failing_gates": [
+            "IS_TO_VAL_SHARPE_RETENTION",
+            "DEFLATED_SHARPE_RATIO",
+            "PARAMETER_PLATEAU_STABILITY",
+            "COST_STRESS_30BPS_SURVIVAL"
+          ],
+          "refinement_directives": [
+            "LENGTHEN_TREND_WINDOWS_OR_SWITCH_FAMILY",
+            "INCREASE_REBALANCE_BUFFER_REDUCE_CHURN",
+            "SHIFT_TO_PARSIMONIOUS_LOW_TURNOVER_DEFENSE"
+          ],
+          "decision_rationale": "REJECTED trial #2 (dual_momentum_rotation): failed ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'PARAMETER_PLATEAU_STABILITY', 'COST_STRESS_30BPS_SURVIVAL']. Val Sharpe=0.007, Val MaxDD=12.16%, DSR=0.432."
+        },
+        {
+          "trial_idx": 3,
+          "status": "APPROVED",
+          "failing_gates": [],
+          "refinement_directives": [],
+          "decision_rationale": "APPROVED trial #3 (vol_breakout_collar): Val Sharpe=0.678, Val MaxDD=8.22% <= 14.0%, DSR(N=3)=0.746, 30bps Stress Sharpe=0.543."
+        }
+      ],
+      "final_status": "APPROVED",
+      "approved_hypothesis": {
+        "hypothesis_id": "megacap_alpha_basket_trial_3",
+        "trial_idx": 3,
+        "family": "vol_breakout_collar",
+        "universe": [
+          "AAPL",
+          "MSFT",
+          "NVDA",
+          "SPY"
+        ],
+        "defense_symbol": "GLD",
+        "fast_window": 30,
+        "slow_window": 150,
+        "vol_lookback": 21,
+        "vol_target": 0.138,
+        "max_gross_weight": 1.0,
+        "drawdown_brake_pct": 13.3,
+        "cooldown_days": 9,
+        "rebalance_buffer": 0.08,
+        "rsi_window": 14,
+        "rsi_entry_max": 72.0,
+        "defense_allocation_cap": 0.3,
+        "top_k_assets": 2,
+        "rationale": "Refinement #3 addressing ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'PARAMETER_PLATEAU_STABILITY', 'COST_STRESS_30BPS_SURVIVAL']: family->vol_breakout_collar, windows->(30,150), buffer->0.08"
+      },
+      "oos_vault_report": {
+        "oos_start": "2024-01-16",
+        "oos_end": "2026-10-30",
+        "trading_days": 702,
+        "guarded_policy_metrics": {
+          "split_name": "oos_vault_10bps",
+          "start_date": "2024-01-16",
+          "end_date": "2026-10-30",
+          "trading_days": 702,
+          "total_return_pct": 36.42,
+          "cagr_pct": 11.794,
+          "excess_sharpe": 0.7328,
+          "sortino": 1.0184,
+          "calmar": 1.2459,
+          "max_drawdown_pct": 9.466,
+          "ann_vol_pct": 10.11,
+          "avg_risky_exposure_pct": 54.4,
+          "avg_defense_exposure_pct": 16.18,
+          "annual_turnover": 12.826,
+          "total_cost_bps": 361.24
+        },
+        "buy_and_hold_metrics": {
+          "split_name": "oos_buy_and_hold",
+          "start_date": "2024-01-16",
+          "end_date": "2026-10-30",
+          "trading_days": 702,
+          "total_return_pct": 113.096,
+          "cagr_pct": 31.205,
+          "excess_sharpe": 1.1244,
+          "sortino": 1.6956,
+          "calmar": 1.2629,
+          "max_drawdown_pct": 24.709,
+          "ann_vol_pct": 22.643,
+          "avg_risky_exposure_pct": 100.0,
+          "avg_defense_exposure_pct": 0.0,
+          "annual_turnover": 0.0,
+          "total_cost_bps": 0.0
+        },
+        "naive_overfit_metrics": {
+          "split_name": "oos_naive_overfit_loop",
+          "start_date": "2024-01-16",
+          "end_date": "2026-10-30",
+          "trading_days": 702,
+          "total_return_pct": 47.147,
+          "cagr_pct": 14.873,
+          "excess_sharpe": 0.8021,
+          "sortino": 1.1184,
+          "calmar": 1.0511,
+          "max_drawdown_pct": 14.15,
+          "ann_vol_pct": 13.05,
+          "avg_risky_exposure_pct": 66.19,
+          "avg_defense_exposure_pct": 11.07,
+          "annual_turnover": 22.131,
+          "total_cost_bps": 624.97
+        },
+        "naive_overfit_hypothesis_id": "naive_is_breakout_levered",
+        "cost_sweep": {
+          "0_bps": {
+            "split_name": "oos_vault_0bps",
+            "start_date": "2024-01-16",
+            "end_date": "2026-10-30",
+            "trading_days": 702,
+            "total_return_pct": 41.058,
+            "cagr_pct": 13.144,
+            "excess_sharpe": 0.8436,
+            "sortino": 1.1804,
+            "calmar": 1.455,
+            "max_drawdown_pct": 9.033,
+            "ann_vol_pct": 10.218,
+            "avg_risky_exposure_pct": 55.43,
+            "avg_defense_exposure_pct": 16.18,
+            "annual_turnover": 13.026,
+            "total_cost_bps": 3.98
+          },
+          "5_bps": {
+            "split_name": "oos_vault_5bps",
+            "start_date": "2024-01-16",
+            "end_date": "2026-10-30",
+            "trading_days": 702,
+            "total_return_pct": 38.996,
+            "cagr_pct": 12.547,
+            "excess_sharpe": 0.7939,
+            "sortino": 1.1079,
+            "calmar": 1.3565,
+            "max_drawdown_pct": 9.25,
+            "ann_vol_pct": 10.188,
+            "avg_risky_exposure_pct": 55.25,
+            "avg_defense_exposure_pct": 16.18,
+            "annual_turnover": 12.99,
+            "total_cost_bps": 184.91
+          },
+          "10_bps": {
+            "split_name": "oos_vault_10bps",
+            "start_date": "2024-01-16",
+            "end_date": "2026-10-30",
+            "trading_days": 702,
+            "total_return_pct": 36.42,
+            "cagr_pct": 11.794,
+            "excess_sharpe": 0.7328,
+            "sortino": 1.0184,
+            "calmar": 1.2459,
+            "max_drawdown_pct": 9.466,
+            "ann_vol_pct": 10.11,
+            "avg_risky_exposure_pct": 54.4,
+            "avg_defense_exposure_pct": 16.18,
+            "annual_turnover": 12.826,
+            "total_cost_bps": 361.24
+          },
+          "15_bps": {
+            "split_name": "oos_vault_15bps",
+            "start_date": "2024-01-16",
+            "end_date": "2026-10-30",
+            "trading_days": 702,
+            "total_return_pct": 34.063,
+            "cagr_pct": 11.097,
+            "excess_sharpe": 0.6725,
+            "sortino": 0.9324,
+            "calmar": 1.1462,
+            "max_drawdown_pct": 9.682,
+            "ann_vol_pct": 10.08,
+            "avg_risky_exposure_pct": 54.09,
+            "avg_defense_exposure_pct": 16.18,
+            "annual_turnover": 12.722,
+            "total_cost_bps": 535.5
+          },
+          "30_bps": {
+            "split_name": "oos_vault_30bps",
+            "start_date": "2024-01-16",
+            "end_date": "2026-10-30",
+            "trading_days": 702,
+            "total_return_pct": 26.712,
+            "cagr_pct": 8.87,
+            "excess_sharpe": 0.4751,
+            "sortino": 0.6531,
+            "calmar": 0.8295,
+            "max_drawdown_pct": 10.693,
+            "ann_vol_pct": 9.986,
+            "avg_risky_exposure_pct": 52.26,
+            "avg_defense_exposure_pct": 16.18,
+            "annual_turnover": 12.672,
+            "total_cost_bps": 1062.86
+          }
+        },
+        "sub_regimes": [
+          {
+            "regime_label": "2024_Expansion",
+            "start_date": "2024-01-16",
+            "end_date": "2024-12-31",
+            "trading_days": 243,
+            "strategy_return_pct": 23.808,
+            "strategy_sharpe": 1.5777,
+            "strategy_max_dd_pct": 5.068,
+            "benchmark_return_pct": 49.403,
+            "benchmark_sharpe": 1.817,
+            "benchmark_max_dd_pct": 14.705
+          },
+          {
+            "regime_label": "2025_2026_Vol_Regime",
+            "start_date": "2025-01-02",
+            "end_date": "2026-10-30",
+            "trading_days": 459,
+            "strategy_return_pct": 10.187,
+            "strategy_sharpe": 0.1996,
+            "strategy_max_dd_pct": 9.466,
+            "benchmark_return_pct": 42.632,
+            "benchmark_sharpe": 0.7862,
+            "benchmark_max_dd_pct": 24.268
+          }
+        ],
+        "max_dd_reduction_vs_bh_pct": 61.69,
+        "sharpe_delta_vs_naive": -0.0693
+      },
+      "trace_log": [
+        {
+          "timestamp_utc": "2026-12-16T08:51:21.245012+00:00",
+          "stage": "PARALLEL_RECONNAISSANCE",
+          "agent_name": "ParallelQuantTeam",
+          "trial_idx": 0,
+          "status": "COMPLETED",
+          "summary": "Regime=CALM, Vol21=9.258%, RF=5.18%",
+          "payload_sha256": "5d4dc3aad3704506"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:21.245012+00:00",
+          "stage": "STRATEGIST_PRIOR",
+          "agent_name": "StrategistAgent",
+          "trial_idx": 1,
+          "status": "PROPOSED",
+          "summary": "Proposed dual_momentum_rotation (megacap_alpha_basket_trial_1, vol_target=0.138)",
+          "payload_sha256": "3b2c28b639fc4763"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:21.611840+00:00",
+          "stage": "BACKTEST_EVALUATION",
+          "agent_name": "A2ABacktester",
+          "trial_idx": 1,
+          "status": "EVALUATED",
+          "summary": "IS Sharpe=1.500, Val Sharpe=0.538, Val DD=9.41%, DSR=0.780",
+          "payload_sha256": "5b1026cfdbd7e90a"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:21.611840+00:00",
+          "stage": "ADVERSARIAL_RISK_GATE",
+          "agent_name": "RiskGovernorAgent",
+          "trial_idx": 1,
+          "status": "REJECTED",
+          "summary": "REJECTED trial #1 (dual_momentum_rotation): failed ['IS_TO_VAL_SHARPE_RETENTION', 'COST_STRESS_30BPS_SURVIVAL']. Val Sharpe=0.538, Val MaxDD=9.41%, DSR=0.780.",
+          "payload_sha256": "4da0150221e30513"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:21.611840+00:00",
+          "stage": "TRUST_REGION_REFINEMENT",
+          "agent_name": "StrategyDevAgent",
+          "trial_idx": 2,
+          "status": "REFINED",
+          "summary": "Refinement #2 addressing ['IS_TO_VAL_SHARPE_RETENTION', 'COST_STRESS_30BPS_SURVIVAL']: windows->(25,120), buffer->0.065",
+          "payload_sha256": "8eec74861591dfec"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:22.020684+00:00",
+          "stage": "BACKTEST_EVALUATION",
+          "agent_name": "A2ABacktester",
+          "trial_idx": 2,
+          "status": "EVALUATED",
+          "summary": "IS Sharpe=1.577, Val Sharpe=0.007, Val DD=12.16%, DSR=0.432",
+          "payload_sha256": "0660d915bd7e5ea2"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:22.020684+00:00",
+          "stage": "ADVERSARIAL_RISK_GATE",
+          "agent_name": "RiskGovernorAgent",
+          "trial_idx": 2,
+          "status": "REJECTED",
+          "summary": "REJECTED trial #2 (dual_momentum_rotation): failed ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'PARAMETER_PLATEAU_STABILITY', 'COST_STRESS_30BPS_SURVIVAL']. Val Sharpe=0.007, Val MaxDD=12.16%, DSR=0.432.",
+          "payload_sha256": "4253251bd5896ca9"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:22.020684+00:00",
+          "stage": "TRUST_REGION_REFINEMENT",
+          "agent_name": "StrategyDevAgent",
+          "trial_idx": 3,
+          "status": "REFINED",
+          "summary": "Refinement #3 addressing ['IS_TO_VAL_SHARPE_RETENTION', 'DEFLATED_SHARPE_RATIO', 'PARAMETER_PLATEAU_STABILITY', 'COST_STRESS_30BPS_SURVIVAL']: family->vol_breakout_collar, windows->(30,150), buffer->0.08",
+          "payload_sha256": "b7ba6ab14952ddda"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:22.445613+00:00",
+          "stage": "BACKTEST_EVALUATION",
+          "agent_name": "A2ABacktester",
+          "trial_idx": 3,
+          "status": "EVALUATED",
+          "summary": "IS Sharpe=1.308, Val Sharpe=0.678, Val DD=8.22%, DSR=0.746",
+          "payload_sha256": "4b48fdc429ac1fb4"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:22.445613+00:00",
+          "stage": "ADVERSARIAL_RISK_GATE",
+          "agent_name": "RiskGovernorAgent",
+          "trial_idx": 3,
+          "status": "APPROVED",
+          "summary": "APPROVED trial #3 (vol_breakout_collar): Val Sharpe=0.678, Val MaxDD=8.22% <= 14.0%, DSR(N=3)=0.746, 30bps Stress Sharpe=0.543.",
+          "payload_sha256": "27359ad708d604dd"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:22.445613+00:00",
+          "stage": "LOOP_EXIT",
+          "agent_name": "ApprovalGate",
+          "trial_idx": 3,
+          "status": "EXITED",
+          "summary": "Hypothesis 'megacap_alpha_basket_trial_3' cleared all purged-validation & DSR gates.",
+          "payload_sha256": "06bb71049cb0af58"
+        },
+        {
+          "timestamp_utc": "2026-12-16T08:51:23.159272+00:00",
+          "stage": "OOS_VAULT_UNSEAL",
+          "agent_name": "OOSVaultEvaluator",
+          "trial_idx": 3,
+          "status": "VERIFIED",
+          "summary": "Locked OOS (2024-01-16..2026-10-30): Guarded Sharpe=0.733 vs Naive Loop=0.802, MaxDD=9.47% (-61.7% vs B&H)",
+          "payload_sha256": "e45d72feb4f6c1d8"
+        }
+      ]
+    }
+  ]
+}

@@ -26,8 +26,9 @@ jobs:
           pip install pytest nbformat pandas numpy
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
 
-      - name: Run Full VM Execution Test Suite
+      - name: Run Benchmark Integrity & Full Test Suite
         env:
-          PYTHONPATH: .
+          PYTHONPATH: "src:."
         run: |
+          python scripts/run_alpha_seeker_benchmark.py
           python -m pytest -v -s

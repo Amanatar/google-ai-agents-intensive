@@ -1,0 +1,30 @@
+{
+  "generated_utc": "2026-12-16T07:45:51.869078+00:00",
+  "symbols": [
+    "SPY",
+    "QQQ",
+    "TLT",
+    "GLD",
+    "IWM",
+    "XLF",
+    "XLE",
+    "XLK",
+    "AAPL",
+    "MSFT",
+    "NVDA"
+  ],
+  "trading_days": 2220,
+  "total_asset_days": 24420,
+  "date_min": "2018-01-02",
+  "date_max": "2026-10-30",
+  "files": {
+    "alpha_universe_2018_2026.parquet": {
+      "sha256": "e8adb98be5c006673fa7cd627f0ccea2eb8c13ac99857d6b732887b5b8824a9b",
+      "bytes": 735049
+    },
+    "rf_irx_2018_2026.parquet": {
+      "sha256": "1cfedadc3fb159e19f0bc3eaa433909965ffa002675dad8bd7aca6d03611c851",
+      "bytes": 24473
+    }
+  }
+}
